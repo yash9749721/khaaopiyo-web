@@ -21,7 +21,7 @@ export default function FaqSection() {
         <div className="faq-accordion bg-pure-white border border-warm-oat-border rounded-lg divide-y divide-warm-oat-border">
           {FAQ_ITEMS.map((item, idx) => (
             <details key={item.question} className="group px-md sm:px-lg" open={idx === 0}>
-              <summary className="flex items-center justify-between gap-md py-md sm:py-lg cursor-pointer list-none">
+              <summary className="flex items-center justify-between gap-md pt-lg pb-lg group-open:pb-sm cursor-pointer list-none">
                 <span className="font-body text-title-md text-espresso-brown">
                   {item.question}
                 </span>
@@ -30,7 +30,7 @@ export default function FaqSection() {
                   aria-hidden="true"
                 />
               </summary>
-              <div className="pb-lg">
+              <div className="pt-sm pb-xl">
                 <p className="font-body text-body-md text-cocoa-gray max-w-[65ch] leading-relaxed">
                   {item.answer}
                 </p>

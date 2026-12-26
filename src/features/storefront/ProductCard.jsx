@@ -60,12 +60,6 @@ export default function ProductCard({ product, onOpenQuickView }) {
             </span>
           )}
 
-          {product.dietaryTags?.includes('Zero-Sugar') && (
-            <span className="absolute top-3 right-3 rounded-full bg-pure-white/95 border border-warm-oat-border text-espresso-brown px-sm py-0.5 font-body text-label-sm">
-              Zero-Sugar
-            </span>
-          )}
-
           {mediaList.length > 1 && (
             <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-xs bg-pure-white/95 border border-warm-oat-border rounded-full px-sm py-xs">
               {mediaList.slice(0, 5).map((_, idx) => (
@@ -91,18 +85,26 @@ export default function ProductCard({ product, onOpenQuickView }) {
                 {product.name}
               </h3>
             </button>
-            <span className="font-body text-label-sm bg-terracotta-tint text-terracotta-hover px-sm py-xs rounded-full shrink-0 tabular-nums">
+          </div>
+
+          <div className="flex flex-wrap items-center gap-xs">
+            <span className="font-body text-label-sm bg-terracotta-tint text-terracotta-hover px-sm py-0.5 rounded-full shrink-0 tabular-nums">
               {product.capacityMl}ml
             </span>
+            {product.dietaryTags?.includes('Zero-Sugar') && (
+              <span className="font-body text-label-sm bg-terracotta-tint text-terracotta-hover px-sm py-0.5 rounded-full shrink-0">
+                Zero-Sugar
+              </span>
+            )}
           </div>
 
           <p className="font-body text-body-md text-espresso-brown tabular-nums">
             {formatPerCup(product.pricePerBox)}/cup | {formatInr(product.pricePerBox)}/box of {PRICING.cupsPerBox}
           </p>
 
-          <p className="font-body text-label-sm text-cocoa-gray">
-            Min. {formatBoxesLabel(moq)}
-          </p>
+          <span className="inline-flex items-center self-start rounded-full bg-ivory-cream border border-kraft-border/60 px-sm py-0.5 font-body text-label-sm font-semibold text-espresso-brown tabular-nums">
+            MOQ: {formatBoxesLabel(moq)}
+          </span>
         </div>
       </div>
 

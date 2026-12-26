@@ -8,6 +8,12 @@ const BUTTON_SIZE_CLASSES = {
   lg: 'w-9 h-9',
 };
 
+const INPUT_HEIGHT_CLASSES = {
+  sm: 'h-7',
+  md: 'h-8',
+  lg: 'h-9',
+};
+
 const ICON_SIZE_CLASSES = {
   sm: 'w-3.5 h-3.5',
   md: 'w-4 h-4',
@@ -35,6 +41,7 @@ export default function QuantityStepper({
   }, [safeValue]);
 
   const btnSize = BUTTON_SIZE_CLASSES[size] || BUTTON_SIZE_CLASSES.md;
+  const inputHeight = INPUT_HEIGHT_CLASSES[size] || INPUT_HEIGHT_CLASSES.md;
   const iconSize = ICON_SIZE_CLASSES[size] || ICON_SIZE_CLASSES.md;
 
   const commitDraft = () => {
@@ -57,7 +64,7 @@ export default function QuantityStepper({
         aria-label={`Decrease box quantity for ${itemName}`}
         disabled={safeValue <= safeMin}
         onClick={() => onChange(Math.max(safeMin, safeValue - 1))}
-        className={`${btnSize} rounded-full ${BUTTON_VARIANTS.ghost} flex items-center justify-center transition-colors duration-state-change disabled:opacity-35 disabled:cursor-not-allowed`}
+        className={`${btnSize} rounded-full ${BUTTON_VARIANTS.ghost} flex items-center justify-center transition-colors duration-state-change disabled:opacity-30 disabled:text-cocoa-gray disabled:hover:bg-transparent disabled:cursor-not-allowed`}
       >
         <Minus className={iconSize} aria-hidden="true" />
       </button>
@@ -81,7 +88,7 @@ export default function QuantityStepper({
         onKeyDown={(e) => {
           if (e.key === 'Enter') e.currentTarget.blur();
         }}
-        className="w-11 border-0 bg-transparent p-0 text-center font-body text-label-lg text-espresso-brown tabular-nums focus:ring-0 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        className={`w-11 ${inputHeight} border-0 bg-transparent p-0 text-center font-body text-label-lg leading-none text-espresso-brown tabular-nums focus:ring-0 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none`}
       />
 
       <button

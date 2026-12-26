@@ -10,6 +10,8 @@ export const BRAND = Object.freeze({
   heroImageUrl: '/images/hero-chai-cup.jpg',
   sampleBoxImageUrl: '/images/sample-tasting-box.jpg',
   fallbackProductImageUrl: '/images/cup-shahi-kesar.jpg',
+  cupPlainUrl: '/images/cup-plain.jpg',
+  cupWithSleeveUrl: '/images/cup-with-sleeve.jpg',
 });
 
 export const PRODUCT_LINES = Object.freeze([

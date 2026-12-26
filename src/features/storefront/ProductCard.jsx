@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Check, Play } from 'lucide-react';
 import { BRAND, PRICING } from '../../constants/catalog';
 import { formatBoxesLabel, formatInr, formatPerCup } from '../../utils';
-import { useCart } from '../../store';
+import { useCart, useToast } from '../../store';
 import { BUTTON_BASE, BUTTON_VARIANTS, QuantityStepper } from '../../components/ui';
 
 export default function ProductCard({ product, onOpenQuickView }) {
   const { addItem } = useCart();
+  const { showToast } = useToast();
   const moq = Math.max(1, Number(product.moq) || 1);
   const [qty, setQty] = useState(moq);
   const [justAdded, setJustAdded] = useState(false);
@@ -18,18 +19,33 @@ export default function ProductCard({ product, onOpenQuickView }) {
   const handleAdd = (event) => {
     event.stopPropagation();
     addItem(product, qty);
+    showToast({
+      type: 'success',
+      message: `Added ${formatBoxesLabel(qty)} of ${product.name} to cart`,
+      durationMs: 2400,
+    });
     setJustAdded(true);
     window.setTimeout(() => setJustAdded(false), 1100);
   };
 
+  const handleSpotlightMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  };
+
   return (
-    <article className="bg-pure-white border border-warm-oat-border rounded-lg overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-kraft-border">
+    <article
+      onPointerMove={handleSpotlightMove}
+      className="card-spotlight bg-pure-white border border-warm-oat-border rounded-lg overflow-hidden flex flex-col justify-between h-full transition-[transform,border-color,box-shadow] duration-200 hover:border-kraft-border hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(43,22,14,0.09)]"
+    >
       <div>
         <button
           type="button"
+          data-cursor="view"
           onClick={() => onOpenQuickView(product)}
           aria-label={`View details for ${product.name}`}
-          className="relative block w-full bg-ivory-cream text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-orange"
+          className="relative block w-full bg-ivory-cream text-left group overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-orange"
         >
           {firstMedia.type === 'video' ? (
             <video
@@ -118,8 +134,9 @@ export default function ProductCard({ product, onOpenQuickView }) {
 
         <button
           type="button"
+          data-magnetic
           onClick={handleAdd}
-          className={`${BUTTON_BASE} flex-1 ${
+          className={`${BUTTON_BASE} flex-1 transition-transform duration-150 ${
             justAdded
               ? 'bg-whatsapp-green text-on-primary px-lg py-sm'
               : BUTTON_VARIANTS.primary

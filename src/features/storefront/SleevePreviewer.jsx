@@ -1,16 +1,43 @@
-import { PRICING } from '../../constants/catalog';
+import { useState } from 'react';
+import { BRAND, PRICING } from '../../constants/catalog';
 import { useCart } from '../../store';
 import { ToggleSwitch } from '../../components/ui';
+import { Reveal, SteamWisps } from '../../components/motion';
 
 export default function SleevePreviewer() {
   const { sleeveEnabled, sleeveText, setSleeveEnabled, setSleeveText } = useCart();
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+
   const displayText = sleeveText.trim() || 'Your Brand Name';
   const sleevePrice = PRICING.sleevePricePerCup.toFixed(2);
   const toggleId = 'custom-sleeve-toggle';
 
+  // Scale text smoothly so short and long names stay centered inside the kraft sleeve
+  const printSizeClass =
+    displayText.length > 22
+      ? 'text-[14px] sm:text-[16px]'
+      : displayText.length > 14
+      ? 'text-[16px] sm:text-[19px]'
+      : 'text-[19px] sm:text-[22px]';
+
+  const handleCupMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rotateX: Number((-py * 18).toFixed(2)),
+      rotateY: Number((px * 20).toFixed(2)),
+    });
+  };
+
+  const resetTilt = () => setTilt({ rotateX: 0, rotateY: 0 });
+
   return (
-    <section id="custom-sleeves" className="max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
-      <div className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
+    <section
+      id="custom-sleeves"
+      className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl"
+    >
+      <Reveal className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
         <div className="lg:col-span-6 flex flex-col gap-md">
           <div className="flex flex-col gap-xs">
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-espresso-brown">
@@ -21,7 +48,7 @@ export default function SleevePreviewer() {
             </p>
           </div>
 
-          {/* Step 1: Enable toggle FIRST */}
+          {/* Step 1: Enable toggle */}
           <div className="flex items-start gap-md p-md rounded-md bg-ivory-cream border border-warm-oat-border">
             <div className="pt-0.5 shrink-0">
               <ToggleSwitch
@@ -59,36 +86,63 @@ export default function SleevePreviewer() {
           )}
         </div>
 
-        {/* Live Cup Preview — strictly mirrors toggle state */}
-        <div className="lg:col-span-6 flex items-center justify-center bg-ivory-cream border border-warm-oat-border rounded-lg p-lg sm:p-xl">
-          <div className="flex flex-col items-center gap-md">
-            <div className="relative w-44 flex flex-col items-center">
-              <div className="w-40 h-4 rounded-full bg-kraft-paper border border-kraft-border" />
-              <div className="w-36 h-44 bg-pure-white border-x border-b border-kraft-border rounded-b-xl flex flex-col items-center justify-center relative overflow-hidden">
-                {sleeveEnabled ? (
-                  <div className="w-full py-lg px-md bg-kraft-paper border-y border-kraft-border flex flex-col items-center justify-center text-center">
-                    <span className="font-headline text-title-lg text-espresso-brown leading-tight break-words w-full">
-                      {displayText}
-                    </span>
-                    <span className="font-body text-label-sm text-cocoa-gray mt-xs">
-                      KHAAOPIYO · Edible cup
-                    </span>
-                  </div>
-                ) : (
-                  <span className="font-body text-label-sm text-cocoa-gray/70 px-md text-center">
-                    Plain unbranded cup
-                  </span>
-                )}
+        {/* Real Photorealistic Cup + Live Printed Kraft Sleeve Preview */}
+        <div
+          onPointerMove={handleCupMove}
+          onPointerLeave={resetTilt}
+          className="lg:col-span-6 flex flex-col items-center justify-center bg-[#F4F0E9] border border-warm-oat-border rounded-lg p-md sm:p-lg gap-sm overflow-hidden"
+          style={{ perspective: '900px' }}
+        >
+          <div
+            className="relative w-full max-w-[360px] aspect-square transition-transform duration-200 ease-out select-none"
+            style={{
+              transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+              transformStyle: 'preserve-3d',
+            }}
+          >
+            <img
+              src={sleeveEnabled ? BRAND.cupWithSleeveUrl : BRAND.cupPlainUrl}
+              alt={
+                sleeveEnabled
+                  ? `KHAAOPIYO edible biscuit cup with custom kraft sleeve printed with ${displayText}`
+                  : 'Plain unbranded KHAAOPIYO edible biscuit cup filled with masala chai'
+              }
+              className="w-full h-full object-cover rounded-lg pointer-events-none"
+            />
+            <SteamWisps tone="light-bg" className="left-1/2 -translate-x-1/2 top-[4%]" />
+
+            {/* Soy-ink style customizable text mapped directly onto the blank kraft band */}
+            {sleeveEnabled && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute z-10 flex flex-col items-center justify-center text-center px-1"
+                style={{
+                  top: '46.5%',
+                  left: '31.5%',
+                  width: '36%',
+                  height: '24%',
+                  transform: 'translateZ(8px)',
+                }}
+              >
+                <span
+                  className={`font-headline font-semibold text-espresso-brown/90 leading-[1.12] break-words max-w-full mix-blend-multiply ${printSizeClass}`}
+                >
+                  {displayText}
+                </span>
+                <span className="font-body text-[8.5px] sm:text-[9.5px] font-semibold tracking-wide text-espresso-brown/80 mt-1.5 whitespace-nowrap mix-blend-multiply">
+                  KHAAOPIYO · Edible cup
+                </span>
               </div>
-            </div>
-            <p className="font-body text-label-sm text-cocoa-gray text-center">
-              {sleeveEnabled
-                ? `Live preview • Custom kraft sleeve enabled (+₹${sleevePrice}/cup)`
-                : `Unbranded cup • Toggle sleeve on above to preview (+₹${sleevePrice}/cup)`}
-            </p>
+            )}
           </div>
+
+          <p className="font-body text-label-sm text-cocoa-gray text-center">
+            {sleeveEnabled
+              ? `Live 3D preview • Move cursor to tilt (+₹${sleevePrice}/cup)`
+              : `Unbranded cup • Toggle sleeve on above to preview (+₹${sleevePrice}/cup)`}
+          </p>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

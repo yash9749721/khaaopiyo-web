@@ -2,13 +2,14 @@ import { MessageCircle } from 'lucide-react';
 import { BRAND } from '../../constants/catalog';
 import { buildSampleBoxMessage, buildWhatsAppUrl } from '../../api';
 import { BUTTON_BASE, BUTTON_VARIANTS } from '../../components/ui';
+import { Reveal } from '../../components/motion';
 
 export default function SampleBoxBanner() {
   const sampleBoxUrl = buildWhatsAppUrl(buildSampleBoxMessage());
 
   return (
-    <section id="sample-box" className="max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
-      <div className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
+    <section id="sample-box" className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
+      <Reveal className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
         <div className="lg:col-span-5">
           <img
             src={BRAND.sampleBoxImageUrl}
@@ -36,14 +37,15 @@ export default function SampleBoxBanner() {
               href={sampleBoxUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto`}
+              data-magnetic
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto transition-transform duration-150`}
             >
               <MessageCircle className="w-[18px] h-[18px]" aria-hidden="true" />
               <span>Request Sample on WhatsApp</span>
             </a>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

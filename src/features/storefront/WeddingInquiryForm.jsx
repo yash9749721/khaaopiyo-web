@@ -4,6 +4,7 @@ import { DELIVERY_CORRIDOR, GUEST_COUNT_OPTIONS } from '../../constants/catalog'
 import { buildWeddingInquiryMessage, openWhatsApp } from '../../api';
 import { useCart, useToast } from '../../store';
 import { BUTTON_BASE, BUTTON_VARIANTS } from '../../components/ui';
+import { Reveal } from '../../components/motion';
 
 export default function WeddingInquiryForm() {
   const { sleeveEnabled, sleeveText } = useCart();
@@ -38,8 +39,8 @@ export default function WeddingInquiryForm() {
   };
 
   return (
-    <section id="weddings" className="max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
-      <div className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl">
+    <section id="weddings" className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
+      <Reveal className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl">
         <div className="max-w-2xl mb-lg sm:mb-xl">
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-espresso-brown mb-xs">
             Quick Wedding &amp; Event Inquiry
@@ -98,7 +99,8 @@ export default function WeddingInquiryForm() {
           <div className="md:col-span-3 pt-sm flex flex-col sm:flex-row items-start sm:items-center gap-sm sm:gap-md">
             <button
               type="submit"
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto px-xl shrink-0`}
+              data-magnetic
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto px-xl shrink-0 transition-transform duration-150`}
             >
               <MessageCircle className="w-[18px] h-[18px]" aria-hidden="true" />
               <span>Get Quote on WhatsApp</span>
@@ -116,7 +118,7 @@ export default function WeddingInquiryForm() {
             </p>
           </div>
         </form>
-      </div>
+      </Reveal>
     </section>
   );
 }

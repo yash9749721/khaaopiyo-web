@@ -32,7 +32,7 @@ export default function ToastViewport() {
           <div
             key={toast.id}
             role={toast.type === 'error' ? 'alert' : 'status'}
-            className={`bg-pure-white border ${borderClass} rounded-lg px-md py-sm flex items-center justify-between gap-sm text-espresso-brown`}
+            className={`toast-enter bg-pure-white border ${borderClass} rounded-lg px-md py-sm flex items-center justify-between gap-sm text-espresso-brown shadow-[0_8px_24px_rgba(43,22,14,0.08)]`}
           >
             <div className="flex items-center gap-xs min-w-0">
               <Icon

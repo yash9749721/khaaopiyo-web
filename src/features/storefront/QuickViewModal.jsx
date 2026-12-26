@@ -11,7 +11,7 @@ import {
 import { BRAND, CATEGORY_LABELS, PRICING } from '../../constants/catalog';
 import { formatBoxesLabel, formatInr, formatPerCup } from '../../utils';
 import { useNativeDialog } from '../../hooks';
-import { useCart } from '../../store';
+import { useCart, useToast } from '../../store';
 import {
   BUTTON_BASE,
   BUTTON_VARIANTS,
@@ -21,6 +21,7 @@ import {
 export default function QuickViewModal({ product, onClose }) {
   const { dialogRef, pointerHandlers } = useNativeDialog(Boolean(product));
   const { addItem } = useCart();
+  const { showToast } = useToast();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [muted, setMuted] = useState(true);
@@ -47,6 +48,11 @@ export default function QuickViewModal({ product, onClose }) {
 
   const handleAdd = () => {
     addItem(product, qty);
+    showToast({
+      type: 'success',
+      message: `Added ${formatBoxesLabel(qty)} of ${product.name} to cart`,
+      durationMs: 2400,
+    });
     setAddedLabel(`Added ${qty} ${qty === 1 ? 'Box' : 'Boxes'}`);
     window.setTimeout(() => setAddedLabel(''), 1200);
   };
@@ -58,7 +64,7 @@ export default function QuickViewModal({ product, onClose }) {
       aria-labelledby="quick-view-title"
       onClose={onClose}
       {...pointerHandlers}
-      className="bg-pure-white border border-warm-oat-border rounded-lg max-w-4xl w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-h-[92dvh] overflow-y-auto p-md sm:p-lg md:p-xl text-espresso-brown m-auto shadow-none"
+      className="modal-animated bg-pure-white border border-warm-oat-border rounded-lg max-w-4xl w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-h-[92dvh] overflow-y-auto p-md sm:p-lg md:p-xl text-espresso-brown m-auto shadow-none"
     >
       <button
         type="button"

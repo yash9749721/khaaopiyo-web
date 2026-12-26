@@ -48,7 +48,7 @@ export default function BulkCartDrawer() {
       aria-labelledby="bulk-cart-title"
       onClose={closeDrawer}
       {...pointerHandlers}
-      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-md bg-ivory-cream border-l border-warm-oat-border p-0 text-espresso-brown"
+      className="drawer-animated fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-md bg-ivory-cream border-l border-warm-oat-border p-0 text-espresso-brown"
     >
       <div className="flex flex-col h-full justify-between">
         <header className="bg-pure-white border-b border-warm-oat-border px-md sm:px-lg py-md flex items-center justify-between gap-md shrink-0">

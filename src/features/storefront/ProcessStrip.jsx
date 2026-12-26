@@ -1,4 +1,5 @@
 import { Coffee, CupSoda, Cookie } from 'lucide-react';
+import { Reveal } from '../../components/motion';
 
 const STEPS = [
   {
@@ -21,7 +22,7 @@ const STEPS = [
 export default function ProcessStrip() {
   return (
     <section className="max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-xl sm:pb-2xl">
-      <div className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl">
+      <Reveal className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl">
         <div className="flex flex-col items-start gap-xs pb-lg border-b border-warm-oat-border">
           <h2 className="font-headline text-headline-md text-espresso-brown">
             Sip. Bite. Repeat.
@@ -44,7 +45,7 @@ export default function ProcessStrip() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

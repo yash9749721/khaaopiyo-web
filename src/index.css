@@ -35,13 +35,11 @@
   block-size: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .faq-accordion details::details-content {
-    transition: block-size, content-visibility, display;
-    transition-duration: 0.28s;
-    transition-timing-function: ease-in-out;
-    transition-behavior: allow-discrete;
-  }
+.faq-accordion details::details-content {
+  transition: block-size, content-visibility, display;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-in-out;
+  transition-behavior: allow-discrete;
 }
 
 /* Remove default details disclosure triangle */
@@ -49,4 +47,240 @@
 .faq-accordion summary::marker {
   display: none;
   content: '';
+}
+
+/* Terracotta Scroll Progress Hairline (CSS Scroll-Driven Animation + JS fallback) */
+.scroll-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes grow-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .scroll-progress-bar {
+    animation: grow-scroll-progress auto linear;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Subtle hero photo parallax drift on scroll */
+@supports ((animation-timeline: scroll()) and (animation-range: entry)) {
+  @keyframes hero-photo-parallax {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(0, 40px, 0) scale(1.06); }
+  }
+
+  .hero-parallax-media {
+    will-change: transform;
+    animation: hero-photo-parallax auto linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0vh 90vh;
+  }
+}
+
+/* Smooth "rise & settle" reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0, 0, 1),
+    transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Delivery Corridor continuous gentle marquee */
+@keyframes corridor-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: corridor-marquee 24s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Warm spotlight radial sheen on product cards */
+.card-spotlight {
+  position: relative;
+}
+
+.card-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(211, 82, 44, 0.14),
+    rgba(255, 237, 232, 0.35) 35%,
+    transparent 70%
+  );
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+.card-spotlight > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Rising chai steam wisps (visible on both mobile & desktop) */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scaleX(0.95);
+  }
+  20% {
+    opacity: 0.78;
+  }
+  65% {
+    opacity: 0.45;
+    transform: translate3d(5px, -24px, 0) scaleX(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-4px, -54px, 0) scaleX(1.25);
+  }
+}
+
+.steam-wisp {
+  display: block;
+  filter: blur(2.6px);
+  animation: steam-rise 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.steam-wisp-1 {
+  animation-delay: 0s;
+}
+
+.steam-wisp-2 {
+  animation-delay: 1.15s;
+}
+
+.steam-wisp-3 {
+  animation-delay: 2.25s;
+}
+
+/* Hero staggered load entrance */
+@keyframes hero-glide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-glide-in 0.65s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Cart badge spring pop on add */
+@keyframes badge-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.32); }
+  65% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.cart-badge-pop {
+  animation: badge-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Catalog card smooth swap on category filter */
+@keyframes card-filter-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.catalog-card-swap {
+  animation: card-filter-in 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Toast slide-in */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toast-in 0.25s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Smooth slide-in for Bulk Cart Drawer & scale-in for Quick-View Modal */
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0.4;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modal-scale-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+dialog[open].drawer-animated {
+  animation: drawer-slide-in 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+dialog[open].modal-animated {
+  animation: modal-scale-in 0.24s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+dialog[open]::backdrop {
+  animation: backdrop-fade-in 0.22s ease-out both;
 }

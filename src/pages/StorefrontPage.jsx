@@ -3,6 +3,7 @@ import { isFirebaseConfigured } from '../config/env';
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from '../api';
 import { useProductsSubscription } from '../hooks';
 import { AlertBanner, WhatsAppIcon } from '../components/ui';
+import { CustomCursor } from '../components/motion';
 import StorefrontHeader from '../features/storefront/StorefrontHeader';
 import HeroSection from '../features/storefront/HeroSection';
 import ProcessStrip from '../features/storefront/ProcessStrip';
@@ -70,6 +71,8 @@ export default function StorefrontPage() {
       />
 
       <BulkCartDrawer />
+
+      <CustomCursor />
 
       {floatingWhatsAppUrl !== '#' && (
         <a

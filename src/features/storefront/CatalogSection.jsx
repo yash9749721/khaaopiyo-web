@@ -1,10 +1,7 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PRODUCT_LINES } from '../../constants/catalog';
-import {
-  AlertBanner,
-  BUTTON_BASE,
-  BUTTON_VARIANTS,
-  EmptyState,
-} from '../../components/ui';
+import { AlertBanner, EmptyState } from '../../components/ui';
+import { Reveal } from '../../components/motion';
 import ProductCard from './ProductCard';
 
 export default function CatalogSection({
@@ -15,8 +12,55 @@ export default function CatalogSection({
   onSelectCategory,
   onOpenQuickView,
 }) {
+  const tabListRef = useRef(null);
+  const tabRefs = useRef({});
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const activeEl = tabRefs.current[activeCategory];
+      const listEl = tabListRef.current;
+      if (!activeEl || !listEl) return;
+      const listRect = listEl.getBoundingClientRect();
+      const tabRect = activeEl.getBoundingClientRect();
+      setIndicator({
+        left: tabRect.left - listRect.left,
+        width: tabRect.width,
+        top: tabRect.top - listRect.top,
+        height: tabRect.height,
+        ready: true,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [activeCategory]);
+
+  // Also refresh once fonts finish loading so pill width is exact
+  useEffect(() => {
+    if (!document.fonts?.ready) return;
+    document.fonts.ready.then(() => {
+      const activeEl = tabRefs.current[activeCategory];
+      const listEl = tabListRef.current;
+      if (!activeEl || !listEl) return;
+      const listRect = listEl.getBoundingClientRect();
+      const tabRect = activeEl.getBoundingClientRect();
+      setIndicator({
+        left: tabRect.left - listRect.left,
+        width: tabRect.width,
+        top: tabRect.top - listRect.top,
+        height: tabRect.height,
+        ready: true,
+      });
+    });
+  }, [activeCategory]);
+
   return (
-    <section id="menu" className="max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
+    <section
+      id="menu"
+      className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl"
+    >
       <div className="flex flex-col items-start gap-md mb-lg sm:mb-xl">
         <div className="flex flex-col gap-xs">
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-espresso-brown">
@@ -27,22 +71,45 @@ export default function CatalogSection({
           </p>
         </div>
 
+        {/* Category Filter Tabs with Sliding Espresso Pill Indicator */}
         <div
+          ref={tabListRef}
           role="tablist"
           aria-label="Product line filter"
-          className="flex flex-wrap items-center gap-xs sm:gap-sm w-full sm:w-auto"
+          className="relative inline-flex flex-wrap items-center gap-xs sm:gap-sm p-1 rounded-full bg-pure-white border border-warm-oat-border max-w-full"
         >
+          {indicator.ready && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute rounded-full bg-espresso-brown transition-[transform,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                width: `${indicator.width}px`,
+                height: `${indicator.height}px`,
+                transform: `translate3d(${indicator.left}px, ${indicator.top}px, 0)`,
+                top: 0,
+                left: 0,
+              }}
+            />
+          )}
+
           {PRODUCT_LINES.map((cat) => {
             const active = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
+                ref={(el) => {
+                  tabRefs.current[cat.id] = el;
+                }}
                 type="button"
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectCategory(cat.id)}
-                className={`${BUTTON_BASE} px-md sm:px-lg ${
-                  active ? BUTTON_VARIANTS.tabActive : BUTTON_VARIANTS.tabInactive
+                className={`relative z-10 inline-flex items-center justify-center rounded-full h-9 px-md sm:px-lg font-body text-label-lg leading-none transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-orange ${
+                  active
+                    ? indicator.ready
+                      ? 'text-on-primary'
+                      : 'bg-espresso-brown text-on-primary'
+                    : 'text-espresso-brown hover:text-terracotta-hover'
                 }`}
               >
                 {cat.label}
@@ -76,13 +143,21 @@ export default function CatalogSection({
           description="Check another category or add products from the Admin Dashboard."
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-md sm:gap-lg items-stretch">
-          {products.map((product) => (
-            <ProductCard
+        <div
+          key={activeCategory}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-md sm:gap-lg items-stretch"
+        >
+          {products.map((product, index) => (
+            <Reveal
               key={product.id}
-              product={product}
-              onOpenQuickView={onOpenQuickView}
-            />
+              delayMs={Math.min((index % 4) * 55, 165)}
+              className="h-full catalog-card-swap"
+            >
+              <ProductCard
+                product={product}
+                onOpenQuickView={onOpenQuickView}
+              />
+            </Reveal>
           ))}
         </div>
       )}

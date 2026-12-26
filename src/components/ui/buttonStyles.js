@@ -7,7 +7,7 @@
  */
 
 export const BUTTON_BASE =
-  'inline-flex items-center justify-center gap-sm rounded-full font-body text-label-lg leading-none transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-orange focus-visible:ring-offset-2';
+  'inline-flex items-center justify-center gap-sm rounded-full font-body text-label-lg leading-none transition-[colors,transform] duration-state-change active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-orange focus-visible:ring-offset-2';
 
 export const BUTTON_VARIANTS = Object.freeze({
   primary:

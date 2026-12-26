@@ -1,109 +1,12 @@
 import { useState, useEffect, useId } from 'react';
-import {
-  X,
-  CloudUpload,
-  GripVertical,
-  Video,
-  Loader2,
-  AlertCircle,
-} from 'lucide-react';
-import {
-  DndContext,
-  closestCenter,
-  PointerSensor,
-  TouchSensor,
-  KeyboardSensor,
-  useSensor,
-  useSensors,
-} from '@dnd-kit/core';
-import {
-  SortableContext,
-  arrayMove,
-  rectSortingStrategy,
-  sortableKeyboardCoordinates,
-  useSortable,
-} from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { uploadToCloudinary } from '../lib/cloudinary';
-import { isCloudinaryConfigured } from '../lib/firebase';
+import { X, CloudUpload, Loader2 } from 'lucide-react';
+import { isCloudinaryConfigured } from '../../config/env';
+import { uploadMediaFile } from '../../api';
+import { parseTagsList, validateProductInput } from '../../utils';
+import { AlertBanner } from '../../components/ui';
+import AdminMediaGrid from './AdminMediaGrid';
 
-function SortableMediaThumb({ id, item, index, onRemove }) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id });
-
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-  };
-
-  return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      className={`relative rounded-md bg-ivory-cream overflow-hidden ${
-        index === 0
-          ? 'border-2 border-terracotta-orange'
-          : 'border border-warm-oat-border'
-      } ${isDragging ? 'opacity-60 z-20' : ''}`}
-    >
-      {item.type === 'video' ? (
-        <div className="relative w-full h-24 bg-espresso-brown/10">
-          <video
-            src={item.url}
-            muted
-            playsInline
-            preload="metadata"
-            className="w-full h-24 object-cover"
-          />
-          <span className="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-espresso-brown/90 text-on-primary px-sm py-0.5 font-body text-label-sm">
-            <Video className="w-3 h-3" aria-hidden="true" />
-            <span>{index === 0 ? 'Cover Video' : 'Video'}</span>
-          </span>
-        </div>
-      ) : (
-        <>
-          <img
-            src={item.url}
-            alt={index === 0 ? 'Cover photo' : `Media item ${index + 1}`}
-            className="w-full h-24 object-cover"
-          />
-          {index === 0 && (
-            <span className="absolute bottom-1.5 left-1.5 rounded-full bg-terracotta-tint text-terracotta-hover border border-warm-oat-border px-sm py-0.5 font-body text-label-sm">
-              Cover
-            </span>
-          )}
-        </>
-      )}
-
-      <button
-        type="button"
-        aria-label={`Drag media item ${index + 1} to reorder`}
-        {...attributes}
-        {...listeners}
-        className="touch-none absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-pure-white/95 border border-warm-oat-border text-espresso-brown flex items-center justify-center cursor-grab active:cursor-grabbing"
-      >
-        <GripVertical className="w-3.5 h-3.5" aria-hidden="true" />
-      </button>
-
-      <button
-        type="button"
-        aria-label={`Remove media item ${index + 1}`}
-        onClick={() => onRemove(id)}
-        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-pure-white/95 border border-warm-oat-border hover:border-espresso-brown text-espresso-brown flex items-center justify-center"
-      >
-        <X className="w-3.5 h-3.5" aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
-
-function makeMediaItems(list = []) {
+function createMediaItems(list = []) {
   return list.map((m, idx) => ({
     uid: `media-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`,
     type: m.type === 'video' ? 'video' : 'image',
@@ -135,12 +38,6 @@ export default function AdminProductDrawer({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
-  );
-
   useEffect(() => {
     if (!isOpen) return;
     setError('');
@@ -153,11 +50,9 @@ export default function AdminProductDrawer({
       setPricePerBox(String(product.pricePerBox ?? 650));
       setMoq(String(product.moq ?? 2));
       setBestFor(product.bestFor || '');
-      setDietaryTagsText(
-        Array.isArray(product.dietaryTags) ? product.dietaryTags.join(', ') : ''
-      );
+      setDietaryTagsText(parseTagsList(product.dietaryTags).join(', '));
       setDescription(product.description || '');
-      setMediaItems(makeMediaItems(product.media || []));
+      setMediaItems(createMediaItems(product.media || []));
     } else {
       setName('');
       setCategory('desi');
@@ -171,9 +66,9 @@ export default function AdminProductDrawer({
     }
   }, [isOpen, product]);
 
-  const handleFileChange = async (e) => {
-    const files = Array.from(e.target.files || []);
-    e.target.value = '';
+  const handleFileChange = async (event) => {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
     if (!files.length) return;
 
     setError('');
@@ -183,15 +78,13 @@ export default function AdminProductDrawer({
     try {
       const uploaded = [];
       for (let i = 0; i < files.length; i += 1) {
-        const file = files[i];
-        const res = await uploadToCloudinary(file, (pct) => {
-          const overall = Math.round(((i + pct / 100) / files.length) * 100);
-          setUploadProgress(overall);
+        const result = await uploadMediaFile(files[i], (pct) => {
+          setUploadProgress(Math.round(((i + pct / 100) / files.length) * 100));
         });
         uploaded.push({
           uid: `media-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 7)}`,
-          type: res.type,
-          url: res.url,
+          type: result.type,
+          url: result.url,
         });
       }
       setMediaItems((prev) => [...prev, ...uploaded]);
@@ -203,48 +96,32 @@ export default function AdminProductDrawer({
     }
   };
 
-  const handleMediaDragEnd = (event) => {
-    const { active, over } = event;
-    if (!over || active.id === over.id) return;
-    setMediaItems((items) => {
-      const oldIndex = items.findIndex((i) => i.uid === active.id);
-      const newIndex = items.findIndex((i) => i.uid === over.id);
-      if (oldIndex < 0 || newIndex < 0) return items;
-      return arrayMove(items, oldIndex, newIndex);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const validationError = validateProductInput({
+      name,
+      capacityMl,
+      pricePerBox,
+      moq,
     });
-  };
-
-  const handleRemoveMedia = (uid) => {
-    setMediaItems((prev) => prev.filter((item) => item.uid !== uid));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!name.trim()) {
-      setError('Product name is required.');
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
     setError('');
     setSaving(true);
     try {
-      const dietaryTags = dietaryTagsText
-        .split(',')
-        .map((t) => t.trim())
-        .filter(Boolean);
-
-      const media = mediaItems.map(({ type, url }) => ({ type, url }));
-
       await onSave({
         name: name.trim(),
         category,
-        capacityMl: Number(capacityMl) || 75,
-        pricePerBox: Number(pricePerBox) || 0,
-        moq: Math.max(1, Number(moq) || 1),
+        capacityMl: Number(capacityMl),
+        pricePerBox: Number(pricePerBox),
+        moq: Number(moq),
         bestFor: bestFor.trim(),
-        dietaryTags,
+        dietaryTags: parseTagsList(dietaryTagsText),
         description: description.trim(),
-        media,
+        media: mediaItems.map(({ type, url }) => ({ type, url })),
       });
       onClose();
     } catch (err) {
@@ -280,18 +157,11 @@ export default function AdminProductDrawer({
             </button>
           </div>
 
-          {error && (
-            <div className="flex items-start gap-sm rounded-md bg-terracotta-tint border border-terracotta-orange/40 p-sm text-espresso-brown font-body text-label-sm">
-              <AlertCircle className="w-4 h-4 text-terracotta-hover shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{error}</span>
-            </div>
-          )}
+          <AlertBanner variant="error" message={error} />
 
           <form id={formId} onSubmit={handleSubmit} className="flex flex-col gap-md">
             <label className="flex flex-col gap-xs">
-              <span className="font-body text-label-lg text-espresso-brown">
-                Name
-              </span>
+              <span className="font-body text-label-lg text-espresso-brown">Name</span>
               <input
                 type="text"
                 required
@@ -304,9 +174,7 @@ export default function AdminProductDrawer({
 
             <div className="grid grid-cols-2 gap-md">
               <label className="flex flex-col gap-xs">
-                <span className="font-body text-label-lg text-espresso-brown">
-                  Category
-                </span>
+                <span className="font-body text-label-lg text-espresso-brown">Category</span>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
@@ -324,6 +192,7 @@ export default function AdminProductDrawer({
                 <input
                   type="number"
                   min="10"
+                  max="1000"
                   required
                   value={capacityMl}
                   onChange={(e) => setCapacityMl(e.target.value)}
@@ -355,6 +224,7 @@ export default function AdminProductDrawer({
                 <input
                   type="number"
                   min="1"
+                  step="1"
                   required
                   value={moq}
                   onChange={(e) => setMoq(e.target.value)}
@@ -402,7 +272,6 @@ export default function AdminProductDrawer({
               />
             </label>
 
-            {/* Cloudinary Multi-Media Uploader + Drag-to-Reorder Grid */}
             <div className="flex flex-col gap-sm">
               <div className="flex items-center justify-between">
                 <span className="font-body text-label-lg text-espresso-brown">
@@ -422,27 +291,21 @@ export default function AdminProductDrawer({
               >
                 {uploading ? (
                   <>
-                    <Loader2
-                      className="w-6 h-6 text-terracotta-hover animate-spin"
-                      aria-hidden="true"
-                    />
+                    <Loader2 className="w-6 h-6 text-terracotta-hover animate-spin" aria-hidden="true" />
                     <span className="font-body text-label-lg text-espresso-brown tabular-nums">
                       Uploading… {uploadProgress}%
                     </span>
                   </>
                 ) : (
                   <>
-                    <CloudUpload
-                      className="w-6 h-6 text-terracotta-hover"
-                      aria-hidden="true"
-                    />
+                    <CloudUpload className="w-6 h-6 text-terracotta-hover" aria-hidden="true" />
                     <span className="font-body text-label-lg text-espresso-brown">
                       Upload Images or Short Videos
                     </span>
                     <span className="font-body text-label-sm text-cocoa-gray">
                       {isCloudinaryConfigured
                         ? 'Direct Cloudinary upload • First item becomes cover'
-                        : 'Set VITE_CLOUDINARY_* in .env.local to upload'}
+                        : 'Set VITE_CLOUDINARY_* in environment variables to upload'}
                     </span>
                   </>
                 )}
@@ -456,35 +319,17 @@ export default function AdminProductDrawer({
                 />
               </label>
 
-              {mediaItems.length > 0 && (
-                <DndContext
-                  sensors={sensors}
-                  collisionDetection={closestCenter}
-                  onDragEnd={handleMediaDragEnd}
-                >
-                  <SortableContext
-                    items={mediaItems.map((m) => m.uid)}
-                    strategy={rectSortingStrategy}
-                  >
-                    <div className="grid grid-cols-2 gap-sm">
-                      {mediaItems.map((item, idx) => (
-                        <SortableMediaThumb
-                          key={item.uid}
-                          id={item.uid}
-                          item={item}
-                          index={idx}
-                          onRemove={handleRemoveMedia}
-                        />
-                      ))}
-                    </div>
-                  </SortableContext>
-                </DndContext>
-              )}
+              <AdminMediaGrid
+                items={mediaItems}
+                onReorder={setMediaItems}
+                onRemove={(uid) =>
+                  setMediaItems((prev) => prev.filter((item) => item.uid !== uid))
+                }
+              />
             </div>
           </form>
         </div>
 
-        {/* Bottom Sticky Actions */}
         <div className="px-lg py-md border-t border-warm-oat-border bg-pure-white flex items-center justify-end gap-sm sticky bottom-0">
           <button
             type="button"

@@ -3,10 +3,12 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  html,
+  body {
     background-color: #FFFBF5;
     color: #2B160E;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: clip;
   }
 
   /* Native modal scroll containment (MWG guidance) */

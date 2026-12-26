@@ -1,32 +1,68 @@
-export const CATEGORIES = [
+/**
+ * Domain constants and default seed catalog for KHAAOPIYO.
+ */
+
+export const BRAND = Object.freeze({
+  name: 'KHAAOPIYO',
+  tagline: 'ghar wali chai, khane wala cup',
+  logoMarkUrl: '/images/logo-mark.png',
+  fullLogoUrl: '/images/khaaopiyo-logo.jpg',
+  heroImageUrl: '/images/hero-chai-cup.jpg',
+  sampleBoxImageUrl: '/images/sample-tasting-box.jpg',
+  fallbackProductImageUrl: '/images/cup-shahi-kesar.jpg',
+});
+
+export const PRODUCT_LINES = Object.freeze([
   { id: 'all', label: 'All' },
   { id: 'desi', label: 'Desi Volume Line' },
   { id: 'cafe', label: 'Premium Cafe Line' },
-];
+]);
 
-export const CATEGORY_LABELS = {
+export const ADMIN_FILTER_TABS = Object.freeze([
+  { id: 'all', label: 'All Items' },
+  { id: 'desi', label: 'Desi Line' },
+  { id: 'cafe', label: 'Premium Line' },
+  { id: 'hidden', label: 'Hidden' },
+]);
+
+export const CATEGORY_LABELS = Object.freeze({
   desi: 'Desi Volume Line',
   cafe: 'Premium Cafe Line',
-};
+});
 
-export const CATEGORY_SHORT_LABELS = {
+export const CATEGORY_SHORT_LABELS = Object.freeze({
   desi: 'Desi Line',
   cafe: 'Premium Line',
-};
+});
 
-export const CUPS_PER_BOX = 100;
-export const SLEEVE_PRICE_PER_CUP = 1.5;
+export const PRICING = Object.freeze({
+  cupsPerBox: 100,
+  sleevePricePerCup: 1.5,
+});
 
-export const DELIVERY_CORRIDOR = [
+export const MEDIA_CONSTRAINTS = Object.freeze({
+  maxImageSizeMb: 10,
+  maxVideoSizeMb: 40,
+  acceptedMimePrefixes: ['image/', 'video/'],
+});
+
+export const GUEST_COUNT_OPTIONS = Object.freeze([
+  '200 – 500 Guests',
+  '500 – 1,000 Guests',
+  '1,000 – 2,500 Guests',
+  '2,500+ Guests',
+]);
+
+export const DELIVERY_CORRIDOR = Object.freeze([
   'Bhiwani',
   'Rohtak',
   'Hisar',
   'Gurugram',
   'Faridabad',
   'Delhi NCR',
-];
+]);
 
-export const DEFAULT_SEED_PRODUCTS = [
+export const DEFAULT_SEED_PRODUCTS = Object.freeze([
   {
     slug: 'shahi-kesar-elaichi',
     name: 'Shahi Kesar-Elaichi',
@@ -147,9 +183,9 @@ export const DEFAULT_SEED_PRODUCTS = [
     inStock: true,
     orderIndex: 7,
   },
-];
+]);
 
-export const FAQ_ITEMS = [
+export const FAQ_ITEMS = Object.freeze([
   {
     question: 'How should KHAAOPIYO cups be used for hot chai and coffee?',
     answer:
@@ -170,23 +206,4 @@ export const FAQ_ITEMS = [
     answer:
       'We dispatch directly from Bhiwani across Rohtak, Hisar, Gurugram, Faridabad, and Delhi NCR. Dispatch timelines, freight charges, and custom-printed sleeve lead times are confirmed directly on WhatsApp when you send your order or inquiry.',
   },
-];
-
-/**
- * Normalize a category value from Firestore to 'desi' or 'cafe'.
- */
-export function normalizeCategory(cat) {
-  const val = String(cat || '').toLowerCase();
-  if (val.includes('cafe') || val.includes('premium')) return 'cafe';
-  return 'desi';
-}
-
-export function formatINR(amount) {
-  const num = Number(amount) || 0;
-  return `₹${num.toLocaleString('en-IN')}`;
-}
-
-export function formatPerCup(pricePerBox) {
-  const val = (Number(pricePerBox) || 0) / CUPS_PER_BOX;
-  return `₹${val.toFixed(2)}`;
-}
+]);

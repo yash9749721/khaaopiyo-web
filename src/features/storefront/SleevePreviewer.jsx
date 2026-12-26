@@ -1,13 +1,15 @@
-import { useCart } from '../context/CartContext';
+import { PRICING } from '../../constants/catalog';
+import { useCart } from '../../store';
+import { ToggleSwitch } from '../../components/ui';
 
 export default function SleevePreviewer() {
   const { sleeveEnabled, sleeveText, setSleeveEnabled, setSleeveText } = useCart();
-
   const displayText = sleeveText.trim() || 'Chai Craft Rohtak';
+  const sleevePrice = PRICING.sleevePricePerCup.toFixed(2);
 
   return (
-    <section className="max-w-7xl mx-auto px-lg pb-3xl">
-      <div className="bg-pure-white border border-warm-oat-border rounded-lg p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+    <section className="max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
+      <div className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
         <div className="lg:col-span-6 flex flex-col gap-lg">
           <div className="flex flex-col gap-xs">
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-espresso-brown">
@@ -32,32 +34,34 @@ export default function SleevePreviewer() {
             />
           </label>
 
-          <label className="flex items-center justify-between gap-md p-md rounded-md bg-ivory-cream border border-warm-oat-border cursor-pointer">
-            <div className="flex flex-col">
+          <div className="flex items-start gap-md p-md rounded-md bg-ivory-cream border border-warm-oat-border">
+            <div className="pt-0.5 shrink-0">
+              <ToggleSwitch
+                checked={sleeveEnabled}
+                onChange={setSleeveEnabled}
+                ariaLabel="Add Custom Printed Sleeve"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setSleeveEnabled(!sleeveEnabled)}
+              className="flex flex-col text-left focus-visible:outline-none focus-visible:underline"
+            >
               <span className="font-body text-title-md text-espresso-brown">
                 Add Custom Printed Sleeve
               </span>
               <span className="font-body text-label-sm text-cocoa-gray">
-                +₹1.50/cup • Food-safe soy ink print • Synced with Bulk Cart
+                +₹{sleevePrice}/cup • Food-safe soy ink print • Synced with Bulk Cart
               </span>
-            </div>
-            <input
-              type="checkbox"
-              checked={sleeveEnabled}
-              onChange={(e) => setSleeveEnabled(e.target.checked)}
-              className="h-5 w-5 rounded border-warm-oat-border text-terracotta-orange focus:ring-terracotta-orange"
-            />
-          </label>
+            </button>
+          </div>
         </div>
 
-        {/* Live Minimal Cup + Kraft Sleeve Mockup */}
-        <div className="lg:col-span-6 flex items-center justify-center bg-ivory-cream border border-warm-oat-border rounded-lg p-xl">
+        <div className="lg:col-span-6 flex items-center justify-center bg-ivory-cream border border-warm-oat-border rounded-lg p-lg sm:p-xl">
           <div className="flex flex-col items-center gap-md">
             <div className="relative w-44 flex flex-col items-center">
-              {/* Cup Rim & Biscuit Body */}
               <div className="w-40 h-4 rounded-full bg-kraft-paper border border-kraft-border" />
               <div className="w-36 h-44 bg-pure-white border-x border-b border-kraft-border rounded-b-xl flex flex-col items-center justify-center relative overflow-hidden">
-                {/* Kraft Paper Sleeve Band */}
                 <div
                   className={`w-full py-lg px-md bg-kraft-paper border-y border-kraft-border flex flex-col items-center justify-center text-center transition-opacity duration-state-change ${
                     sleeveEnabled ? 'opacity-100' : 'opacity-25'
@@ -66,16 +70,16 @@ export default function SleevePreviewer() {
                   <span className="font-headline text-title-lg text-espresso-brown leading-tight break-words w-full">
                     {displayText}
                   </span>
-                  <span className="font-body text-label-sm text-cocoa-gray mt-xs tracking-wide">
-                    KHAAOPIYO • EDIBLE CUP
+                  <span className="font-body text-label-sm text-cocoa-gray mt-xs">
+                    KHAAOPIYO · Edible cup
                   </span>
                 </div>
               </div>
             </div>
             <p className="font-body text-label-sm text-cocoa-gray text-center">
               {sleeveEnabled
-                ? 'Live preview • Custom kraft sleeve enabled (+₹1.50/cup)'
-                : 'Standard unbranded cup • Toggle sleeve on to preview (+₹1.50/cup)'}
+                ? `Live preview • Custom kraft sleeve enabled (+₹${sleevePrice}/cup)`
+                : `Standard unbranded cup • Toggle sleeve on to preview (+₹${sleevePrice}/cup)`}
             </p>
           </div>
         </div>

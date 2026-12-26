@@ -2,7 +2,7 @@ import { WHATSAPP_NUMBER } from './firebase';
 import { CUPS_PER_BOX, SLEEVE_PRICE_PER_CUP, formatINR } from '../data/constants';
 
 export function buildWhatsAppUrl(message) {
-  const phone = WHATSAPP_NUMBER || '919812000000';
+  const phone = WHATSAPP_NUMBER || '919728979113';
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 

@@ -431,7 +431,7 @@ export default function AdminPage() {
             <code className="bg-ivory-cream px-1.5 py-0.5 rounded border border-warm-oat-border">
               .env.local
             </code>{' '}
-            file using <code className="bg-ivory-cream px-1.5 py-0.5 rounded border border-warm-oat-border">.env.example</code> and restart the dev server to enable Auth, live Firestore editing, and Cloudinary uploads.
+            file and restart the dev server (or set them in Vercel Environment Variables) to enable Auth, live Firestore editing, and Cloudinary uploads.
           </p>
           <ul className="font-body text-label-sm text-cocoa-gray bg-ivory-cream border border-warm-oat-border rounded-md p-md space-y-1">
             <li>• VITE_FIREBASE_API_KEY</li>

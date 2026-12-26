@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { DndContext, closestCenter } from '@dnd-kit/core';
 import {
@@ -49,6 +49,21 @@ export default function AdminPage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(null);
+
+  // Prevent search engines from indexing the private admin dashboard
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = 'KHAAOPIYO Admin Dashboard';
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    const prevRobots = robotsMeta?.getAttribute('content');
+    robotsMeta?.setAttribute('content', 'noindex, nofollow');
+    return () => {
+      document.title = prevTitle;
+      if (robotsMeta && prevRobots) {
+        robotsMeta.setAttribute('content', prevRobots);
+      }
+    };
+  }, []);
 
   const filteredProducts = useMemo(() => {
     return products.filter((item) => {

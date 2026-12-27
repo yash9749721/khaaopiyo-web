@@ -1,7 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 import { BRAND } from '../../constants/catalog';
 import { buildSampleBoxMessage, buildWhatsAppUrl } from '../../api';
-import { BUTTON_BASE, BUTTON_VARIANTS } from '../../components/ui';
+import { BUTTON_BASE, BUTTON_VARIANTS, OptimizedImage } from '../../components/ui';
 import { Reveal } from '../../components/motion';
 
 export default function SampleBoxBanner() {
@@ -11,13 +11,14 @@ export default function SampleBoxBanner() {
     <section id="sample-box" className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
       <Reveal className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
         <div className="lg:col-span-5">
-          <img
+          <OptimizedImage
             src={BRAND.sampleBoxImageUrl}
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = BRAND.heroImageUrl;
-            }}
+            fallbackSrc={BRAND.heroImageUrl}
             alt="Assorted KHAAOPIYO mixed tasting sample box with edible biscuit cup flavors"
+            width={720}
+            height={540}
+            loading="lazy"
+            decoding="async"
             className="w-full aspect-[4/3] object-cover rounded-md"
           />
         </div>

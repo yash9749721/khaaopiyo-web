@@ -60,6 +60,20 @@ export function normalizeCategory(category) {
 }
 
 /**
+ * Derive a matching local WebP URL for static `/images/*` assets while leaving
+ * external URLs (e.g., Cloudinary) unchanged.
+ * @param {string} url
+ * @returns {string|null}
+ */
+export function toWebpUrl(url) {
+  if (typeof url !== 'string') return null;
+  const trimmed = url.trim();
+  if (!trimmed.startsWith('/images/')) return null;
+  if (trimmed.endsWith('.webp')) return trimmed;
+  return trimmed.replace(/\.(jpe?g|png)$/i, '.webp');
+}
+
+/**
  * Convert comma-separated dietary tags text into a clean string array.
  * @param {string|string[]} rawTags
  * @returns {string[]}

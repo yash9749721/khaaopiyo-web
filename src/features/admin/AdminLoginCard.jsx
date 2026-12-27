@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
-import { useAuth } from '../../store';
+import { useAuth } from '../../store/AuthContext';
 import { AlertBanner, BrandLogo } from '../../components/ui';
 
 export default function AdminLoginCard() {

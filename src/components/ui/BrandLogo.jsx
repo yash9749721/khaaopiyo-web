@@ -1,9 +1,10 @@
 import { BRAND } from '../../constants/catalog';
+import OptimizedImage from './OptimizedImage';
 
 const SIZE_CLASSES = {
-  sm: 'w-9 h-9',
-  md: 'w-11 h-11',
-  lg: 'w-20 h-20',
+  sm: { box: 'w-9 h-9', px: 36 },
+  md: { box: 'w-11 h-11', px: 44 },
+  lg: { box: 'w-20 h-20', px: 80 },
 };
 
 /**
@@ -17,14 +18,17 @@ export default function BrandLogo({
   subtitleClassName = '',
   className = '',
 }) {
-  const imageSize = SIZE_CLASSES[size] || SIZE_CLASSES.md;
+  const { box: imageSize, px: imgDim } = SIZE_CLASSES[size] || SIZE_CLASSES.md;
 
   if (stacked) {
     return (
       <div className={`flex flex-col items-center text-center gap-xs ${className}`}>
-        <img
+        <OptimizedImage
           src={BRAND.logoMarkUrl}
           alt={`${BRAND.name} logo`}
+          width={imgDim}
+          height={imgDim}
+          loading="eager"
           className={`${imageSize} object-contain`}
         />
         <span className="font-headline text-headline-md text-espresso-brown tracking-tight">
@@ -41,9 +45,12 @@ export default function BrandLogo({
 
   return (
     <div className={`inline-flex items-center gap-sm shrink-0 ${className}`}>
-      <img
+      <OptimizedImage
         src={BRAND.logoMarkUrl}
         alt={`${BRAND.name} logo`}
+        width={imgDim}
+        height={imgDim}
+        loading="eager"
         className={`${imageSize} object-contain shrink-0`}
       />
       <div className="flex flex-col justify-center leading-tight">

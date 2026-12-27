@@ -7,7 +7,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { useSortableSensors } from '../../hooks';
+import { useSortableSensors } from '../../hooks/useSortableSensors';
 
 function SortableMediaThumb({ id, item, index, onRemove }) {
   const {

@@ -14,8 +14,10 @@ import {
   seedDefaultProducts,
   updateProduct,
 } from '../api';
-import { useAuth, useToast } from '../store';
-import { useProductsSubscription, useSortableSensors } from '../hooks';
+import { useToast } from '../store';
+import { useAuth } from '../store/AuthContext';
+import { useProductsSubscription } from '../hooks';
+import { useSortableSensors } from '../hooks/useSortableSensors';
 import {
   AlertBanner,
   ConfirmDialog,

@@ -167,7 +167,6 @@
 
 .steam-wisp {
   display: block;
-  filter: blur(2.6px);
   animation: steam-rise 3.4s ease-in-out infinite;
   will-change: transform, opacity;
 }

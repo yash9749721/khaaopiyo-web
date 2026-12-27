@@ -1,6 +1,6 @@
 import { Truck } from 'lucide-react';
 import { BRAND } from '../../constants/catalog';
-import { BUTTON_BASE, BUTTON_VARIANTS } from '../../components/ui';
+import { BUTTON_BASE, BUTTON_VARIANTS, OptimizedImage } from '../../components/ui';
 import { SteamWisps } from '../../components/motion';
 
 export default function HeroSection() {
@@ -18,23 +18,21 @@ export default function HeroSection() {
             </span>
           </span>
 
-          <h1
-            className="hero-enter font-headline text-display-lg-mobile md:text-display-lg text-espresso-brown text-balance"
-            style={{ animationDelay: '90ms' }}
-          >
+          {/* Render LCP headline immediately at opacity 1 for fastest paint */}
+          <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-espresso-brown text-balance">
             Ghar wali chai, khane wala cup.
           </h1>
 
           <p
             className="hero-enter font-body text-body-lg text-cocoa-gray max-w-prose text-pretty"
-            style={{ animationDelay: '180ms' }}
+            style={{ animationDelay: '100ms' }}
           >
             100% eggless, whole-grain baked edible biscuit cups crafted for chai taps, specialty cafes, and zero-plastic wedding catering across Haryana &amp; Delhi NCR.
           </p>
 
           <div
             className="hero-enter flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-sm sm:gap-md pt-xs w-full sm:w-auto"
-            style={{ animationDelay: '270ms' }}
+            style={{ animationDelay: '180ms' }}
           >
             <a
               href="#sample-box"
@@ -53,14 +51,23 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 hero-enter" style={{ animationDelay: '160ms' }}>
+        {/* Render LCP hero image immediately without opacity:0 animation delay */}
+        <div className="lg:col-span-6">
           <div className="relative bg-pure-white border border-warm-oat-border rounded-lg p-sm overflow-hidden">
-            <img
+            <OptimizedImage
               src={BRAND.heroImageUrl}
               alt="Edible golden baked biscuit cup filled with steaming hot masala chai"
+              width={880}
+              height={660}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="hero-parallax-media w-full aspect-[4/3] object-cover rounded-md"
             />
-            <SteamWisps tone="dark-bg" className="left-[49%] -translate-x-1/2 top-[6%] sm:top-[8%]" />
+            <SteamWisps
+              tone="dark-bg"
+              className="left-[49%] -translate-x-1/2 top-[6%] sm:top-[8%]"
+            />
           </div>
         </div>
       </div>

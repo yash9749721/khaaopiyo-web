@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { BRAND, PRICING } from '../../constants/catalog';
 import { useCart } from '../../store';
-import { ToggleSwitch } from '../../components/ui';
+import { OptimizedImage, ToggleSwitch } from '../../components/ui';
 import { Reveal, SteamWisps } from '../../components/motion';
 
 export default function SleevePreviewer() {
@@ -55,7 +55,7 @@ export default function SleevePreviewer() {
                 id={toggleId}
                 checked={sleeveEnabled}
                 onChange={setSleeveEnabled}
-                ariaLabel="Add Custom Printed Sleeve"
+                externalLabel
               />
             </div>
             <label htmlFor={toggleId} className="flex flex-col cursor-pointer">
@@ -100,13 +100,17 @@ export default function SleevePreviewer() {
               transformStyle: 'preserve-3d',
             }}
           >
-            <img
+            <OptimizedImage
               src={sleeveEnabled ? BRAND.cupWithSleeveUrl : BRAND.cupPlainUrl}
               alt={
                 sleeveEnabled
                   ? `KHAAOPIYO edible biscuit cup with custom kraft sleeve printed with ${displayText}`
                   : 'Plain unbranded KHAAOPIYO edible biscuit cup filled with masala chai'
               }
+              width={560}
+              height={560}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover rounded-lg pointer-events-none"
             />
             <SteamWisps tone="light-bg" className="left-1/2 -translate-x-1/2 top-[4%]" />

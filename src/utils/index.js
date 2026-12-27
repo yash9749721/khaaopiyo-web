@@ -5,6 +5,7 @@ export {
   formatMediaSummary,
   normalizeCategory,
   parseTagsList,
+  toWebpUrl,
 } from './formatters';
 export { readStorageJson, writeStorageJson } from './storage';
 export {

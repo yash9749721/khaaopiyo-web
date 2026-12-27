@@ -3,7 +3,12 @@ import { Check, Play } from 'lucide-react';
 import { BRAND, PRICING } from '../../constants/catalog';
 import { formatBoxesLabel, formatInr, formatPerCup } from '../../utils';
 import { useCart, useToast } from '../../store';
-import { BUTTON_BASE, BUTTON_VARIANTS, QuantityStepper } from '../../components/ui';
+import {
+  BUTTON_BASE,
+  BUTTON_VARIANTS,
+  OptimizedImage,
+  QuantityStepper,
+} from '../../components/ui';
 
 export default function ProductCard({ product, onOpenQuickView }) {
   const { addItem } = useCart();
@@ -57,14 +62,14 @@ export default function ProductCard({ product, onOpenQuickView }) {
               className="w-full aspect-[4/3] object-cover"
             />
           ) : (
-            <img
+            <OptimizedImage
               src={firstMedia.url}
+              fallbackSrc={BRAND.fallbackProductImageUrl}
               alt={product.name}
+              width={640}
+              height={480}
               loading="lazy"
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = BRAND.fallbackProductImageUrl;
-              }}
+              decoding="async"
               className="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             />
           )}

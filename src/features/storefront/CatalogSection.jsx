@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PRODUCT_LINES } from '../../constants/catalog';
 import { AlertBanner, EmptyState } from '../../components/ui';
 import { Reveal } from '../../components/motion';
@@ -14,33 +14,11 @@ export default function CatalogSection({
 }) {
   const tabListRef = useRef(null);
   const tabRefs = useRef({});
-  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, top: 0, height: 0, ready: false });
 
-  useLayoutEffect(() => {
-    const updateIndicator = () => {
-      const activeEl = tabRefs.current[activeCategory];
-      const listEl = tabListRef.current;
-      if (!activeEl || !listEl) return;
-      const listRect = listEl.getBoundingClientRect();
-      const tabRect = activeEl.getBoundingClientRect();
-      setIndicator({
-        left: tabRect.left - listRect.left,
-        width: tabRect.width,
-        top: tabRect.top - listRect.top,
-        height: tabRect.height,
-        ready: true,
-      });
-    };
-
-    updateIndicator();
-    window.addEventListener('resize', updateIndicator);
-    return () => window.removeEventListener('resize', updateIndicator);
-  }, [activeCategory]);
-
-  // Also refresh once fonts finish loading so pill width is exact
-  useEffect(() => {
-    if (!document.fonts?.ready) return;
-    document.fonts.ready.then(() => {
+  // Measure inside requestAnimationFrame to avoid synchronous forced reflow on mount
+  const scheduleMeasure = useCallback(() => {
+    window.requestAnimationFrame(() => {
       const activeEl = tabRefs.current[activeCategory];
       const listEl = tabListRef.current;
       if (!activeEl || !listEl) return;
@@ -55,6 +33,29 @@ export default function CatalogSection({
       });
     });
   }, [activeCategory]);
+
+  useEffect(() => {
+    scheduleMeasure();
+    const listEl = tabListRef.current;
+    if (!listEl || typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', scheduleMeasure, { passive: true });
+      return () => window.removeEventListener('resize', scheduleMeasure);
+    }
+    const observer = new ResizeObserver(scheduleMeasure);
+    observer.observe(listEl);
+    return () => observer.disconnect();
+  }, [scheduleMeasure]);
+
+  useEffect(() => {
+    if (!document.fonts?.ready) return undefined;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled) scheduleMeasure();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [scheduleMeasure]);
 
   return (
     <section

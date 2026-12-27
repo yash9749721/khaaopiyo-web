@@ -1,13 +1,17 @@
 /**
- * Realistic curved SVG steam wisps rising smoothly from hot chai cups.
- * Uses `tone="dark-bg"` (warm cream vapor) over darker photography like the hero,
- * and `tone="light-bg"` (soft warm taupe vapor) over bright studio backdrops.
+ * Lightweight curved SVG steam wisps rising smoothly from hot chai cups.
+ * Avoids heavy animated CSS `filter: blur()` by layering soft translucent strokes
+ * so it stays buttery-smooth on both mobile and desktop GPUs.
  */
 export default function SteamWisps({ className = '', tone = 'dark-bg' }) {
-  const strokeColor =
+  const outerStroke =
     tone === 'light-bg'
-      ? 'rgba(138, 112, 89, 0.55)'
-      : 'rgba(255, 249, 240, 0.85)';
+      ? 'rgba(138, 112, 89, 0.2)'
+      : 'rgba(255, 249, 240, 0.34)';
+  const innerStroke =
+    tone === 'light-bg'
+      ? 'rgba(138, 112, 89, 0.42)'
+      : 'rgba(255, 249, 240, 0.68)';
 
   return (
     <div
@@ -21,8 +25,14 @@ export default function SteamWisps({ className = '', tone = 'dark-bg' }) {
       >
         <path
           d="M14 82C6 66 22 52 13 36C6 22 18 12 14 2"
-          stroke={strokeColor}
-          strokeWidth="4.5"
+          stroke={outerStroke}
+          strokeWidth="10"
+          strokeLinecap="round"
+        />
+        <path
+          d="M14 82C6 66 22 52 13 36C6 22 18 12 14 2"
+          stroke={innerStroke}
+          strokeWidth="3.5"
           strokeLinecap="round"
         />
       </svg>
@@ -34,8 +44,14 @@ export default function SteamWisps({ className = '', tone = 'dark-bg' }) {
       >
         <path
           d="M14 94C22 76 6 60 15 42C22 26 8 14 14 2"
-          stroke={strokeColor}
-          strokeWidth="5"
+          stroke={outerStroke}
+          strokeWidth="11"
+          strokeLinecap="round"
+        />
+        <path
+          d="M14 94C22 76 6 60 15 42C22 26 8 14 14 2"
+          stroke={innerStroke}
+          strokeWidth="4"
           strokeLinecap="round"
         />
       </svg>
@@ -47,8 +63,14 @@ export default function SteamWisps({ className = '', tone = 'dark-bg' }) {
       >
         <path
           d="M14 78C7 62 21 48 13 32C7 18 19 10 14 2"
-          stroke={strokeColor}
-          strokeWidth="4"
+          stroke={outerStroke}
+          strokeWidth="9"
+          strokeLinecap="round"
+        />
+        <path
+          d="M14 78C7 62 21 48 13 32C7 18 19 10 14 2"
+          stroke={innerStroke}
+          strokeWidth="3"
           strokeLinecap="round"
         />
       </svg>

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { OptimizedImage } from '../ui';
 
 const LOGO_SRC = '/images/logo-full-transparent.png';
-const AUDIO_SRC = '/media/hero-intro-sfx.mp3';
 
 // Deterministic warm golden bokeh particles orbiting the logo during morph
 const BOKEH_DOTS = [
@@ -21,139 +20,21 @@ const BOKEH_DOTS = [
 ];
 
 /**
- * Transparent-background KHAAOPIYO logo intro that physically morphs into the live hero.
+ * Silent, 60fps GPU-accelerated transparent-logo intro morphing smoothly into the live hero.
  * - Uses warm sunlit ivory-to-kraft radial palette so maroon, forest-green, and golden-cup
  *   ink colors stay razor-sharp with zero background box.
  * - Animates golden swirling steam arcs + bokeh sparkles, then morphs the logo smoothly
- *   toward the top-left header mark as the backdrop dissolves into the dark-espresso Hero.
- * - Plays original SFX via Web Audio API (most reliable unlock on iOS Safari / Android Chrome)
- *   with zero visible audio buttons; if mobile OS blocks un-tapped autoplay, unlocks silently
- *   on the visitor's very first touch/click/keypress.
+ *   toward the top-left header mark while triggering synchronized Hero text & navbar reveals.
  */
-export default function HeroIntroOverlay() {
+export default function HeroIntroOverlay({ onMorphStart }) {
   const [phase, setPhase] = useState('enter'); // 'enter' | 'morph' | 'done'
-  const sfxPlayedRef = useRef(false);
+  const onMorphStartRef = useRef(onMorphStart);
+  onMorphStartRef.current = onMorphStart;
 
-  // Audio playback via Web Audio API with HTMLAudioElement fallback
-  useEffect(() => {
-    let cancelled = false;
-    let audioCtx = null;
-    let audioBuffer = null;
-    let fallbackAudio = null;
-
-    const unlockEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
-
-    const removeListeners = () => {
-      unlockEvents.forEach((evt) => window.removeEventListener(evt, handleFirstGesture));
-    };
-
-    const playWithWebAudio = () => {
-      if (!audioCtx || !audioBuffer || sfxPlayedRef.current) return false;
-      try {
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        if (audioCtx.state !== 'running') return false;
-        const source = audioCtx.createBufferSource();
-        source.buffer = audioBuffer;
-        source.connect(audioCtx.destination);
-        source.start(0);
-        sfxPlayedRef.current = true;
-        removeListeners();
-        return true;
-      } catch {
-        return false;
-      }
-    };
-
-    const playFallback = async () => {
-      if (!fallbackAudio || sfxPlayedRef.current) return false;
-      try {
-        fallbackAudio.currentTime = 0;
-        await fallbackAudio.play();
-        sfxPlayedRef.current = true;
-        removeListeners();
-        return true;
-      } catch {
-        return false;
-      }
-    };
-
-    function handleFirstGesture() {
-      if (sfxPlayedRef.current) {
-        removeListeners();
-        return;
-      }
-      if (!playWithWebAudio()) {
-        playFallback();
-      }
-    }
-
-    // Prepare fallback <audio>
-    try {
-      fallbackAudio = new Audio(AUDIO_SRC);
-      fallbackAudio.preload = 'auto';
-      fallbackAudio.playsInline = true;
-    } catch {
-      fallbackAudio = null;
-    }
-
-    // Prepare Web Audio API context & decode buffer
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx) {
-      try {
-        audioCtx = new AudioCtx();
-        fetch(AUDIO_SRC)
-          .then((res) => (res.ok ? res.arrayBuffer() : null))
-          .then((buf) => (buf && audioCtx ? audioCtx.decodeAudioData(buf) : null))
-          .then((decoded) => {
-            if (cancelled || !decoded) return;
-            audioBuffer = decoded;
-            if (!playWithWebAudio()) {
-              playFallback();
-            }
-          })
-          .catch(() => {
-            if (!cancelled) playFallback();
-          });
-      } catch {
-        playFallback();
-      }
-    } else {
-      playFallback();
-    }
-
-    // Silent unlock on first physical interaction (required by iOS Safari / Android Chrome)
-    unlockEvents.forEach((evt) =>
-      window.addEventListener(evt, handleFirstGesture, { passive: true })
-    );
-
-    // Clean up listener after generous window so it doesn't linger forever
-    const cleanupTimer = window.setTimeout(() => {
-      removeListeners();
-    }, 15000);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(cleanupTimer);
-      removeListeners();
-      if (fallbackAudio) {
-        try {
-          fallbackAudio.pause();
-        } catch {
-          // Ignore pause errors
-        }
-      }
-      if (audioCtx && audioCtx.state !== 'closed') {
-        audioCtx.close().catch(() => {});
-      }
-    };
-  }, []);
-
-  // Morph sequence timeline (60fps GPU-composited)
   useEffect(() => {
     const morphTimer = window.setTimeout(() => {
       setPhase('morph');
+      onMorphStartRef.current?.();
     }, 1050);
 
     const doneTimer = window.setTimeout(() => {
@@ -178,8 +59,6 @@ export default function HeroIntroOverlay() {
         isMorphing ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       style={{
-        // Warm sunlit ivory → toasted kraft radial gradient matching site palette
-        // Gives crisp contrast to maroon wordmark, forest-green emblem & golden biscuit cup
         background:
           'radial-gradient(ellipse 85% 78% at 50% 45%, #FFFBF5 0%, #F7ECDC 42%, #E8D2B5 78%, #D8BA97 100%)',
       }}

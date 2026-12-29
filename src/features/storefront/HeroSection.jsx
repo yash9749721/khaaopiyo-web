@@ -2,11 +2,25 @@ import { Truck } from 'lucide-react';
 import { BRAND } from '../../constants/catalog';
 import { BUTTON_BASE, BUTTON_VARIANTS, OptimizedImage } from '../../components/ui';
 
-export default function HeroSection() {
+export default function HeroSection({ revealActive = true }) {
+  const revealClass = (delayMs) => ({
+    className: revealActive ? 'hero-morph-reveal' : 'hero-morph-wait',
+    style: revealActive ? { animationDelay: `${delayMs}ms` } : undefined,
+  });
+
+  const badgeAnim = revealClass(80);
+  const titleAnim = revealClass(170);
+  const descAnim = revealClass(300);
+  const ctaAnim = revealClass(430);
+  const trustAnim = revealClass(550);
+
   return (
     <section className="relative w-full overflow-hidden bg-[#180B06]">
       {/* Full-bleed hero background across ALL screen sizes: cups visible on right, feathered blur under text on left */}
-      <div aria-hidden="true" className="absolute inset-0">
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 ${revealActive ? 'hero-cups-settle' : 'scale-[1.07]'}`}
+      >
         <OptimizedImage
           src={BRAND.heroBannerUrl}
           alt=""
@@ -51,8 +65,8 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-[1440px] w-full mx-auto px-md sm:px-lg pt-xl pb-16 sm:pt-2xl sm:pb-20 lg:pt-3xl lg:pb-24">
         <div className="max-w-[78%] sm:max-w-[54%] md:max-w-[50%] lg:max-w-lg flex flex-col items-start gap-md sm:gap-lg">
           <span
-            className="hero-enter inline-flex items-center gap-xs rounded-full bg-pure-white/15 backdrop-blur-md border border-pure-white/25 px-md py-xs"
-            style={{ animationDelay: '0ms' }}
+            className={`${badgeAnim.className} inline-flex items-center gap-xs rounded-full bg-pure-white/15 backdrop-blur-md border border-pure-white/25 px-md py-xs`}
+            style={badgeAnim.style}
           >
             <Truck className="w-4 h-4 text-terracotta-tint shrink-0" aria-hidden="true" />
             <span className="font-body text-label-sm text-ivory-cream">
@@ -60,21 +74,23 @@ export default function HeroSection() {
             </span>
           </span>
 
-          {/* Render LCP headline immediately at opacity 1 for fastest paint */}
-          <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-ivory-cream text-balance">
+          <h1
+            className={`${titleAnim.className} font-headline text-display-lg-mobile lg:text-display-lg text-ivory-cream text-balance`}
+            style={titleAnim.style}
+          >
             Ghar wali chai, khane wala cup.
           </h1>
 
           <p
-            className="hero-enter font-body text-body-md lg:text-body-lg text-ivory-cream/95 max-w-prose text-pretty [text-shadow:0_1px_8px_rgba(24,11,6,0.65)] sm:[text-shadow:none]"
-            style={{ animationDelay: '100ms' }}
+            className={`${descAnim.className} font-body text-body-md lg:text-body-lg text-ivory-cream/95 max-w-prose text-pretty [text-shadow:0_1px_8px_rgba(24,11,6,0.65)] sm:[text-shadow:none]`}
+            style={descAnim.style}
           >
             100% eggless, whole-grain baked edible biscuit cups crafted for chai stalls, specialty cafes, and zero-plastic weddings across Haryana &amp; Delhi NCR.
           </p>
 
           <div
-            className="hero-enter flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-sm sm:gap-md pt-xs w-full sm:w-auto"
-            style={{ animationDelay: '180ms' }}
+            className={`${ctaAnim.className} flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-sm sm:gap-md pt-xs w-full sm:w-auto`}
+            style={ctaAnim.style}
           >
             <a
               href="#sample-box"
@@ -91,8 +107,8 @@ export default function HeroSection() {
           </div>
 
           <div
-            className="hero-enter flex flex-wrap items-center gap-sm sm:gap-md pt-xs"
-            style={{ animationDelay: '240ms' }}
+            className={`${trustAnim.className} flex flex-wrap items-center gap-sm sm:gap-md pt-xs`}
+            style={trustAnim.style}
           >
             <span className="font-body text-label-sm text-ivory-cream/90">
               Zero Plastic • 100% Eggless

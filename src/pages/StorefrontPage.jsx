@@ -36,6 +36,7 @@ export default function StorefrontPage() {
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [quickViewProduct, setQuickViewProduct] = useState(null);
+  const [introMorphStarted, setIntroMorphStarted] = useState(false);
 
   const filteredProducts = useMemo(() => {
     if (activeCategory === 'all') return products;
@@ -63,10 +64,10 @@ export default function StorefrontPage() {
         </div>
       )}
 
-      <StorefrontHeader />
+      <StorefrontHeader revealActive={introMorphStarted} />
 
       <main className="flex-1">
-        <HeroSection />
+        <HeroSection revealActive={introMorphStarted} />
         <ProcessStrip />
         <CatalogSection
           products={filteredProducts}
@@ -92,7 +93,7 @@ export default function StorefrontPage() {
       />
 
       <BulkCartDrawer />
-      <HeroIntroOverlay />
+      <HeroIntroOverlay onMorphStart={() => setIntroMorphStarted(true)} />
 
       {floatingWhatsAppUrl !== '#' && (
         <a

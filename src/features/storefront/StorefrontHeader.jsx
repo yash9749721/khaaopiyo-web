@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { id: 'about', to: '/about', label: 'About Us' },
 ];
 
-export default function StorefrontHeader() {
+export default function StorefrontHeader({ revealActive = true }) {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const { totals, openDrawer } = useCart();
@@ -81,7 +81,7 @@ export default function StorefrontHeader() {
         isScrolled
           ? 'bg-pure-white/85 border-kraft-border/60 shadow-[0_8px_28px_rgba(43,22,14,0.08)]'
           : 'bg-pure-white/75 border-warm-oat-border/80'
-      }`}
+      } ${revealActive ? 'hero-header-reveal' : 'opacity-0'}`}
     >
       <div
         className={`max-w-[1440px] w-full mx-auto px-md sm:px-lg flex items-center justify-between gap-sm sm:gap-md transition-[padding,min-height] duration-200 ${

@@ -36,7 +36,6 @@ export default function StorefrontPage() {
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [quickViewProduct, setQuickViewProduct] = useState(null);
-  const [introReplayKey, setIntroReplayKey] = useState(0);
 
   const filteredProducts = useMemo(() => {
     if (activeCategory === 'all') return products;
@@ -67,7 +66,7 @@ export default function StorefrontPage() {
       <StorefrontHeader />
 
       <main className="flex-1">
-        <HeroSection onReplayIntro={() => setIntroReplayKey((k) => k + 1)} />
+        <HeroSection />
         <ProcessStrip />
         <CatalogSection
           products={filteredProducts}
@@ -93,7 +92,7 @@ export default function StorefrontPage() {
       />
 
       <BulkCartDrawer />
-      <HeroIntroOverlay replayKey={introReplayKey} />
+      <HeroIntroOverlay />
 
       {floatingWhatsAppUrl !== '#' && (
         <a

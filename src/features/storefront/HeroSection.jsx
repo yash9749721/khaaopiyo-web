@@ -1,8 +1,8 @@
-import { Truck, Volume2 } from 'lucide-react';
+import { Truck } from 'lucide-react';
 import { BRAND } from '../../constants/catalog';
 import { BUTTON_BASE, BUTTON_VARIANTS, OptimizedImage } from '../../components/ui';
 
-export default function HeroSection({ onReplayIntro }) {
+export default function HeroSection() {
   return (
     <section className="relative w-full overflow-hidden bg-[#180B06]">
       {/* Full-bleed hero background across ALL screen sizes: cups visible on right, feathered blur under text on left */}
@@ -100,17 +100,6 @@ export default function HeroSection({ onReplayIntro }) {
             <span className="font-body text-label-sm bg-pure-white/15 backdrop-blur-md border border-pure-white/25 text-ivory-cream px-md py-xs rounded-full">
               100-Cup Master Cartons
             </span>
-            {onReplayIntro && (
-              <button
-                type="button"
-                onClick={onReplayIntro}
-                aria-label="Replay intro animation with sound"
-                className="inline-flex items-center gap-1.5 font-body text-label-sm bg-pure-white/15 hover:bg-pure-white/25 backdrop-blur-md border border-pure-white/30 text-ivory-cream px-md py-xs rounded-full transition-colors duration-state-change"
-              >
-                <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Play Intro</span>
-              </button>
-            )}
           </div>
         </div>
       </div>

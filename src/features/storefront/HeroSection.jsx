@@ -5,8 +5,26 @@ import { BUTTON_BASE, BUTTON_VARIANTS, OptimizedImage } from '../../components/u
 export default function HeroSection() {
   return (
     <section className="relative w-full overflow-hidden bg-[#1D0F09]">
-      {/* Full-bleed dark-ground background photo with the two cups anchored cleanly on the right */}
-      <div aria-hidden="true" className="absolute inset-0">
+      {/* Mobile (< 640px): Sharp, unblurred two-cup hero showcase at top fading cleanly into dark text below */}
+      <div className="sm:hidden relative w-full aspect-[16/10] overflow-hidden">
+        <OptimizedImage
+          src={BRAND.heroBannerUrl}
+          alt="Steaming masala chai in a baked edible biscuit cup beside a dark chocolate-lined edible cup"
+          width={1344}
+          height={756}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-full object-cover object-[85%_center]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1D0F09] via-[#1D0F09]/55 to-transparent"
+        />
+      </div>
+
+      {/* Tablet & Desktop (>= 640px): Full-bleed background with crisp cups on the right and feathered blur ONLY behind the text */}
+      <div aria-hidden="true" className="hidden sm:block absolute inset-0">
         <OptimizedImage
           src={BRAND.heroBannerUrl}
           alt=""
@@ -15,26 +33,30 @@ export default function HeroSection() {
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          className="hero-parallax-media w-full h-full object-cover object-[78%_center] lg:object-right"
+          className="hero-parallax-media w-full h-full object-cover object-[82%_center] lg:object-right"
         />
-        {/* Feathered blur & rich dark espresso gradient following the hero text, clearing before the cups */}
+        {/* Feathered blur & espresso tint strictly on the left behind text, clearing before the cups */}
         <div
-          className="hidden lg:block absolute inset-y-0 left-0 w-[68%] backdrop-blur-xl bg-[#1D0F09]/55"
+          className="absolute inset-y-0 left-0 w-[62%] md:w-[58%] lg:w-[54%] backdrop-blur-xl bg-[#1D0F09]/65"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to right, black 46%, rgba(0,0,0,0.65) 68%, transparent 100%)',
+              'linear-gradient(to right, black 50%, rgba(0,0,0,0.45) 75%, transparent 100%)',
             maskImage:
-              'linear-gradient(to right, black 46%, rgba(0,0,0,0.65) 68%, transparent 100%)',
+              'linear-gradient(to right, black 50%, rgba(0,0,0,0.45) 75%, transparent 100%)',
           }}
         />
-        {/* Mobile/tablet uniform soft espresso scrim for effortless white-text legibility */}
-        <div className="lg:hidden absolute inset-0 backdrop-blur-[5px] bg-[#1D0F09]/65" />
-        {/* Seamless bottom merge into warm ivory page */}
-        <div className="absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-ivory-cream via-ivory-cream/30 to-transparent" />
+        {/* Subtle bottom merge into warm ivory page */}
+        <div className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-ivory-cream via-ivory-cream/25 to-transparent" />
       </div>
 
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-md sm:px-lg pt-2xl pb-24 sm:pt-3xl sm:pb-32">
-        <div className="max-w-xl flex flex-col items-start gap-md sm:gap-lg">
+      {/* Mobile bottom ivory fade */}
+      <div
+        aria-hidden="true"
+        className="sm:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ivory-cream via-ivory-cream/30 to-transparent pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-md sm:px-lg pt-md pb-20 sm:pt-2xl sm:pb-28 lg:pt-3xl lg:pb-32">
+        <div className="sm:max-w-[54%] md:max-w-[50%] lg:max-w-lg flex flex-col items-start gap-md sm:gap-lg">
           <span
             className="hero-enter inline-flex items-center gap-xs rounded-full bg-pure-white/15 backdrop-blur-md border border-pure-white/25 px-md py-xs"
             style={{ animationDelay: '0ms' }}
@@ -46,12 +68,12 @@ export default function HeroSection() {
           </span>
 
           {/* Render LCP headline immediately at opacity 1 for fastest paint */}
-          <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-ivory-cream text-balance">
+          <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-ivory-cream text-balance">
             Ghar wali chai, khane wala cup.
           </h1>
 
           <p
-            className="hero-enter font-body text-body-lg text-ivory-cream/90 max-w-prose text-pretty"
+            className="hero-enter font-body text-body-md lg:text-body-lg text-ivory-cream/90 max-w-prose text-pretty"
             style={{ animationDelay: '100ms' }}
           >
             100% eggless, whole-grain baked edible biscuit cups crafted for chai stalls, specialty cafes, and zero-plastic weddings across Haryana &amp; Delhi NCR.

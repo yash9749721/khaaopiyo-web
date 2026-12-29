@@ -114,7 +114,7 @@ export default function StorefrontHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-md lg:gap-xl bg-ivory-cream/70 border border-warm-oat-border/80 rounded-full px-lg lg:px-xl py-0.5 backdrop-blur-md"
+          className="hidden lg:flex items-center gap-lg xl:gap-xl bg-ivory-cream/70 border border-warm-oat-border/80 rounded-full px-lg xl:px-xl py-0.5 backdrop-blur-md"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
@@ -186,7 +186,7 @@ export default function StorefrontHeader() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-primary-nav"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            className="md:hidden w-10 h-10 rounded-full hover:bg-ivory-cream text-espresso-brown border border-warm-oat-border flex items-center justify-center shrink-0 active:scale-[0.95] transition-transform duration-150"
+            className="lg:hidden w-10 h-10 rounded-full hover:bg-ivory-cream text-espresso-brown border border-warm-oat-border flex items-center justify-center shrink-0 active:scale-[0.95] transition-transform duration-150"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -202,7 +202,7 @@ export default function StorefrontHeader() {
         <nav
           id="mobile-primary-nav"
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-warm-oat-border/80 bg-pure-white/95 backdrop-blur-xl px-md py-sm"
+          className="lg:hidden border-t border-warm-oat-border/80 bg-pure-white/95 backdrop-blur-xl px-md py-sm"
         >
           <div className="grid grid-cols-2 gap-xs">
             {NAV_LINKS.map((link, idx) => {

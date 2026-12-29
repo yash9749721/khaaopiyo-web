@@ -4,7 +4,7 @@ import { BUTTON_BASE, BUTTON_VARIANTS, OptimizedImage } from '../../components/u
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#1D0F09]">
+    <section className="relative w-full overflow-hidden bg-[#180B06]">
       {/* Mobile (< 640px): Sharp, unblurred two-cup hero showcase at top fading cleanly into dark text below */}
       <div className="sm:hidden relative w-full aspect-[16/10] overflow-hidden">
         <OptimizedImage
@@ -15,15 +15,15 @@ export default function HeroSection() {
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          className="w-full h-full object-cover object-[85%_center]"
+          className="w-full h-full object-cover object-[86%_center]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1D0F09] via-[#1D0F09]/55 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#180B06] via-[#180B06]/50 to-transparent"
         />
       </div>
 
-      {/* Tablet & Desktop (>= 640px): Full-bleed background with crisp cups on the right and feathered blur ONLY behind the text */}
+      {/* Tablet & Desktop (>= 640px): Natural dark-espresso bokeh left + crystal-clear two cups & kettle right */}
       <div aria-hidden="true" className="hidden sm:block absolute inset-0">
         <OptimizedImage
           src={BRAND.heroBannerUrl}
@@ -33,20 +33,22 @@ export default function HeroSection() {
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          className="hero-parallax-media w-full h-full object-cover object-[82%_center] lg:object-right"
+          className="hero-parallax-media w-full h-full object-cover object-[84%_bottom] lg:object-right-bottom"
         />
-        {/* Feathered blur & espresso tint strictly on the left behind text, clearing before the cups */}
+        {/* Whisper-soft left gradient for effortless white text contrast — zero blur over the kettle or cups */}
         <div
-          className="absolute inset-y-0 left-0 w-[62%] md:w-[58%] lg:w-[54%] backdrop-blur-xl bg-[#1D0F09]/65"
+          className="absolute inset-y-0 left-0 w-[56%] backdrop-blur-[3px]"
           style={{
+            background:
+              'linear-gradient(to right, rgba(24,11,6,0.52) 0%, rgba(24,11,6,0.22) 55%, transparent 100%)',
             WebkitMaskImage:
-              'linear-gradient(to right, black 50%, rgba(0,0,0,0.45) 75%, transparent 100%)',
+              'linear-gradient(to right, black 55%, transparent 100%)',
             maskImage:
-              'linear-gradient(to right, black 50%, rgba(0,0,0,0.45) 75%, transparent 100%)',
+              'linear-gradient(to right, black 55%, transparent 100%)',
           }}
         />
         {/* Subtle bottom merge into warm ivory page */}
-        <div className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-ivory-cream via-ivory-cream/25 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-ivory-cream via-ivory-cream/20 to-transparent" />
       </div>
 
       {/* Mobile bottom ivory fade */}

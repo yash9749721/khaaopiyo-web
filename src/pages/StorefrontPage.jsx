@@ -4,6 +4,7 @@ import { isFirebaseConfigured } from '../config/env';
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from '../api';
 import { useProductsSubscription } from '../hooks';
 import { AlertBanner, WhatsAppIcon } from '../components/ui';
+import { HeroIntroOverlay } from '../components/motion';
 import StorefrontHeader from '../features/storefront/StorefrontHeader';
 import HeroSection from '../features/storefront/HeroSection';
 import ProcessStrip from '../features/storefront/ProcessStrip';
@@ -35,6 +36,7 @@ export default function StorefrontPage() {
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [quickViewProduct, setQuickViewProduct] = useState(null);
+  const [introReplayKey, setIntroReplayKey] = useState(0);
 
   const filteredProducts = useMemo(() => {
     if (activeCategory === 'all') return products;
@@ -65,7 +67,7 @@ export default function StorefrontPage() {
       <StorefrontHeader />
 
       <main className="flex-1">
-        <HeroSection />
+        <HeroSection onReplayIntro={() => setIntroReplayKey((k) => k + 1)} />
         <ProcessStrip />
         <CatalogSection
           products={filteredProducts}
@@ -91,6 +93,7 @@ export default function StorefrontPage() {
       />
 
       <BulkCartDrawer />
+      <HeroIntroOverlay replayKey={introReplayKey} />
 
       {floatingWhatsAppUrl !== '#' && (
         <a

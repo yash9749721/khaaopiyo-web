@@ -17,8 +17,8 @@
   }
 
   dialog::backdrop {
-    background-color: rgba(43, 22, 14, 0.35);
-    backdrop-filter: blur(2px);
+    background-color: rgba(43, 22, 14, 0.25);
+    backdrop-filter: blur(4px);
     overflow: hidden;
     overscroll-behavior: contain;
   }

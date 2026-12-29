@@ -166,7 +166,13 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-ivory-cream text-espresso-brown">
+    <div className="min-h-screen flex flex-col relative isolate overflow-x-clip bg-ivory-cream text-espresso-brown">
+      {/* Warm Ambient Mesh */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-24 left-12 w-[380px] sm:w-[480px] h-[380px] sm:h-[480px] rounded-full bg-terracotta-orange/15 blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-[320px] sm:w-[420px] h-[320px] sm:h-[420px] rounded-full bg-kraft-paper/60 blur-3xl" />
+      </div>
+
       <AdminHeader
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -198,7 +204,7 @@ export default function AdminPage() {
                   : 'Switch to All Items to drag and reorder the storefront sequence.'}
               </p>
             </div>
-            <span className="font-body text-label-sm text-cocoa-gray tabular-nums">
+            <span className="font-body text-label-sm bg-pure-white/80 backdrop-blur-md border border-warm-oat-border px-md py-xs rounded-full text-espresso-brown tabular-nums shadow-sm">
               {filteredProducts.length} {filteredProducts.length === 1 ? 'item' : 'items'}
             </span>
           </div>

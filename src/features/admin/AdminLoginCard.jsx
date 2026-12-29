@@ -15,8 +15,14 @@ export default function AdminLoginCard() {
   };
 
   return (
-    <div className="min-h-screen bg-ivory-cream text-espresso-brown flex flex-col items-center justify-center p-lg">
-      <div className="max-w-md w-full bg-pure-white border border-warm-oat-border rounded-lg p-xl flex flex-col gap-lg">
+    <div className="min-h-screen relative isolate overflow-x-clip bg-ivory-cream text-espresso-brown flex flex-col items-center justify-center p-lg">
+      {/* Warm Ambient Mesh */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-24 left-12 w-[380px] sm:w-[480px] h-[380px] sm:h-[480px] rounded-full bg-terracotta-orange/15 blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-[320px] sm:w-[420px] h-[320px] sm:h-[420px] rounded-full bg-kraft-paper/60 blur-3xl" />
+      </div>
+
+      <div className="max-w-md w-full bg-pure-white/80 backdrop-blur-2xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl p-xl shadow-[0_16px_48px_rgba(43,22,14,0.08)] flex flex-col gap-lg">
         <div className="flex flex-col items-center text-center gap-xs">
           <BrandLogo
             size="lg"
@@ -67,7 +73,7 @@ export default function AdminLoginCard() {
           <button
             type="submit"
             disabled={isSigningIn}
-            className="mt-xs w-full inline-flex items-center justify-center gap-xs rounded-full bg-terracotta-orange hover:bg-terracotta-hover text-on-primary px-lg py-md font-body text-label-lg transition-colors duration-state-change disabled:opacity-60"
+            className="mt-xs w-full inline-flex items-center justify-center gap-xs rounded-full bg-terracotta-orange hover:bg-terracotta-hover text-on-primary px-lg py-md shadow-md shadow-terracotta-orange/20 font-body text-label-lg transition-colors duration-state-change disabled:opacity-60"
           >
             {isSigningIn && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
             <span>{isSigningIn ? 'Signing In…' : 'Sign In'}</span>

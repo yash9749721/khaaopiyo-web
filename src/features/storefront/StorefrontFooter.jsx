@@ -7,7 +7,7 @@ export default function StorefrontFooter() {
   };
 
   return (
-    <footer className="border-t border-warm-oat-border bg-pure-white">
+    <footer className="border-t border-warm-oat-border/80 bg-pure-white/75 backdrop-blur-xl">
       <div className="max-w-[1440px] w-full mx-auto px-md sm:px-lg pt-lg sm:pt-xl pb-24 flex flex-col gap-md">
         <div className="flex flex-col md:flex-row items-center justify-between gap-md text-center md:text-left">
           <div className="flex flex-col md:flex-row items-center gap-md">

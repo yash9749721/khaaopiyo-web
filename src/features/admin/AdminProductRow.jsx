@@ -54,8 +54,10 @@ export default function AdminProductRow({
     <article
       ref={setNodeRef}
       style={style}
-      className={`bg-pure-white border rounded-lg p-sm sm:p-md flex flex-wrap items-center justify-between gap-sm sm:gap-md transition-opacity duration-state-change ${
-        isSelected ? 'border-terracotta-orange' : 'border-warm-oat-border'
+      className={`backdrop-blur-xl rounded-xl p-sm sm:p-md flex flex-wrap items-center justify-between gap-sm sm:gap-md transition-[opacity,box-shadow,border-color] duration-state-change ${
+        isSelected
+          ? 'bg-pure-white/85 border border-terracotta-orange shadow-md shadow-terracotta-orange/10'
+          : 'bg-pure-white/75 border border-pure-white ring-1 ring-warm-oat-border shadow-sm'
       } ${!product.inStock ? 'opacity-75' : ''} ${
         isDragging ? 'opacity-60 z-20 relative' : ''
       }`}
@@ -84,7 +86,7 @@ export default function AdminProductRow({
               muted
               playsInline
               preload="metadata"
-              className="w-14 h-14 rounded-md object-cover border border-warm-oat-border"
+              className="w-14 h-14 rounded-lg object-cover border border-warm-oat-border"
             />
           ) : (
             <img
@@ -94,7 +96,7 @@ export default function AdminProductRow({
                 e.currentTarget.onerror = null;
                 e.currentTarget.src = BRAND.fallbackProductImageUrl;
               }}
-              className="w-14 h-14 rounded-md object-cover border border-warm-oat-border bg-ivory-cream"
+              className="w-14 h-14 rounded-lg object-cover border border-warm-oat-border bg-ivory-cream"
             />
           )}
           <span className="font-body text-label-sm text-cocoa-gray whitespace-nowrap">
@@ -136,7 +138,7 @@ export default function AdminProductRow({
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.currentTarget.blur();
             }}
-            className="w-24 rounded-md bg-ivory-cream border border-warm-oat-border px-sm py-xs text-body-md text-espresso-brown tabular-nums focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
+            className="w-24 rounded-md bg-ivory-cream/90 border border-warm-oat-border px-sm py-xs text-body-md text-espresso-brown tabular-nums focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
           />
         </label>
 
@@ -151,7 +153,7 @@ export default function AdminProductRow({
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.currentTarget.blur();
             }}
-            className="w-20 rounded-md bg-ivory-cream border border-warm-oat-border px-sm py-xs text-body-md text-espresso-brown tabular-nums focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
+            className="w-20 rounded-md bg-ivory-cream/90 border border-warm-oat-border px-sm py-xs text-body-md text-espresso-brown tabular-nums focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
           />
         </label>
 

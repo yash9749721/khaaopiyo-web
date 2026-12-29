@@ -7,8 +7,8 @@ export default function FaqSection() {
 
   return (
     <section id="faq" className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
-      {/* Gentle Delivery Corridor Marquee (pauses on hover, static on reduced motion) */}
-      <div className="border-y border-warm-oat-border py-lg mb-xl sm:mb-2xl text-center">
+      {/* Delivery Corridor Glass Card with Gentle Marquee */}
+      <div className="bg-pure-white/75 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl py-lg px-md sm:px-xl mb-xl sm:mb-2xl text-center shadow-sm">
         <p className="font-body text-label-sm text-cocoa-gray mb-sm">
           Direct wholesale delivery corridor
         </p>
@@ -33,7 +33,7 @@ export default function FaqSection() {
           Frequently Asked Questions
         </h2>
 
-        <div className="faq-accordion bg-pure-white border border-warm-oat-border rounded-lg divide-y divide-warm-oat-border">
+        <div className="faq-accordion bg-pure-white/80 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl divide-y divide-warm-oat-border shadow-[0_12px_36px_rgba(43,22,14,0.06)]">
           {FAQ_ITEMS.map((item, idx) => (
             <details key={item.question} className="group px-md sm:px-lg" open={idx === 0}>
               <summary className="flex items-center justify-between gap-md pt-lg pb-lg group-open:pb-sm cursor-pointer list-none">

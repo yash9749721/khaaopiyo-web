@@ -42,7 +42,7 @@ export default function ProductCard({ product, onOpenQuickView }) {
   return (
     <article
       onPointerMove={handleSpotlightMove}
-      className="card-spotlight bg-pure-white border border-warm-oat-border rounded-lg overflow-hidden flex flex-col justify-between h-full transition-[transform,border-color,box-shadow] duration-200 hover:border-kraft-border hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(43,22,14,0.09)]"
+      className="card-spotlight bg-pure-white/80 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(43,22,14,0.05)] flex flex-col justify-between h-full transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(43,22,14,0.1)]"
     >
       <div>
         <button
@@ -81,7 +81,7 @@ export default function ProductCard({ product, onOpenQuickView }) {
           )}
 
           {mediaList.length > 1 && (
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-xs bg-pure-white/95 border border-warm-oat-border rounded-full px-sm py-xs">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-xs bg-pure-white/85 backdrop-blur-md border border-warm-oat-border rounded-full px-sm py-xs">
               {mediaList.slice(0, 5).map((_, idx) => (
                 <span
                   key={idx}

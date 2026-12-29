@@ -13,7 +13,7 @@ export function CatalogSkeleton({ count = 6 }) {
       {Array.from({ length: count }, (_, idx) => (
         <div
           key={idx}
-          className="bg-pure-white border border-warm-oat-border rounded-lg overflow-hidden flex flex-col justify-between h-full"
+          className="bg-pure-white/80 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl overflow-hidden flex flex-col justify-between h-full"
         >
           <div>
             <div className="aspect-[4/3] w-full skeleton-shimmer" />
@@ -43,7 +43,7 @@ export function AdminRowSkeleton({ count = 5 }) {
       {Array.from({ length: count }, (_, idx) => (
         <div
           key={idx}
-          className="bg-pure-white border border-warm-oat-border rounded-lg p-sm sm:p-md flex flex-wrap items-center justify-between gap-md"
+          className="bg-pure-white/75 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl p-sm sm:p-md flex flex-wrap items-center justify-between gap-md"
         >
           <div className="flex items-center gap-md">
             <div className="w-5 h-5 rounded skeleton-shimmer" />

@@ -54,7 +54,14 @@ export default function AboutPage() {
   const generalWhatsAppUrl = buildWhatsAppUrl(buildGeneralInquiryMessage());
 
   return (
-    <div className="min-h-screen flex flex-col bg-ivory-cream text-espresso-brown">
+    <div className="min-h-screen flex flex-col relative isolate overflow-x-clip bg-ivory-cream text-espresso-brown">
+      {/* Vibrant Warm Ambient Mesh Backdrop */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-32 -left-24 w-[420px] sm:w-[520px] h-[420px] sm:h-[520px] rounded-full bg-terracotta-orange/15 blur-3xl" />
+        <div className="absolute top-64 -right-32 w-[380px] sm:w-[480px] h-[380px] sm:h-[480px] rounded-full bg-kraft-paper/60 blur-3xl" />
+        <div className="absolute bottom-24 left-1/3 w-[340px] sm:w-[440px] h-[340px] sm:h-[440px] rounded-full bg-terracotta-tint blur-3xl" />
+      </div>
+
       <StorefrontHeader />
 
       <main className="flex-1">
@@ -101,7 +108,7 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-lg overflow-hidden border border-warm-oat-border bg-pure-white p-sm">
+              <div className="rounded-xl overflow-hidden bg-pure-white/75 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border p-sm shadow-[0_12px_36px_rgba(43,22,14,0.06)]">
                 <div className="aspect-[4/3] rounded-md overflow-hidden bg-ivory-cream">
                   <OptimizedImage
                     src={BRAND.heroImageUrl}
@@ -127,7 +134,7 @@ export default function AboutPage() {
         </section>
 
         {/* Pillars */}
-        <section className="border-y border-warm-oat-border bg-pure-white">
+        <section className="border-y border-warm-oat-border/80 bg-pure-white/55 backdrop-blur-md">
           <div className="max-w-[1440px] w-full mx-auto px-md sm:px-lg py-xl sm:py-2xl flex flex-col gap-lg">
             <div className="max-w-2xl">
               <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-espresso-brown">
@@ -142,7 +149,7 @@ export default function AboutPage() {
               {PILLARS.map(({ icon: Icon, title, description }) => (
                 <article
                   key={title}
-                  className="rounded-lg border border-warm-oat-border bg-ivory-cream p-lg flex flex-col gap-sm"
+                  className="rounded-xl bg-pure-white/80 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border p-lg shadow-sm flex flex-col gap-sm"
                 >
                   <div className="w-10 h-10 rounded-full bg-terracotta-tint text-terracotta-hover flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" aria-hidden="true" />
@@ -161,7 +168,7 @@ export default function AboutPage() {
 
         {/* Delivery Corridor & Direct Contact */}
         <section className="max-w-[1440px] w-full mx-auto px-md sm:px-lg py-xl sm:py-2xl">
-          <div className="rounded-lg border border-warm-oat-border bg-pure-white p-lg sm:p-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+          <div className="rounded-xl bg-pure-white/75 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border p-lg sm:p-2xl shadow-[0_12px_36px_rgba(43,22,14,0.06)] flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
             <div className="flex flex-col gap-sm max-w-2xl">
               <div className="inline-flex items-center gap-xs font-body text-label-sm text-terracotta-hover">
                 <MapPin className="w-4 h-4" aria-hidden="true" />

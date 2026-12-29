@@ -77,10 +77,10 @@ export default function StorefrontHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-30 w-full bg-ivory-cream/95 backdrop-blur-sm border-b transition-[box-shadow,border-color,background-color] duration-200 ${
+      className={`sticky top-0 z-30 w-full backdrop-blur-xl border-b transition-[box-shadow,border-color,background-color] duration-200 ${
         isScrolled
-          ? 'border-kraft-border/60 shadow-[0_6px_24px_rgba(43,22,14,0.06)]'
-          : 'border-warm-oat-border'
+          ? 'bg-pure-white/85 border-kraft-border/60 shadow-[0_8px_28px_rgba(43,22,14,0.08)]'
+          : 'bg-pure-white/75 border-warm-oat-border/80'
       }`}
     >
       <div
@@ -114,7 +114,7 @@ export default function StorefrontHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-lg lg:gap-xl"
+          className="hidden md:flex items-center gap-md lg:gap-xl bg-ivory-cream/70 border border-warm-oat-border/80 rounded-full px-lg lg:px-xl py-0.5 backdrop-blur-md"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
@@ -165,7 +165,7 @@ export default function StorefrontHeader() {
             type="button"
             onClick={openDrawer}
             aria-label={`Open bulk cart, ${totals.totalBoxes} boxes`}
-            className={`${BUTTON_BASE} border-[1.5px] border-espresso-brown/30 bg-pure-white hover:border-espresso-brown text-espresso-brown h-10 px-3 sm:px-lg gap-1.5 sm:gap-sm shrink-0 tabular-nums`}
+            className={`${BUTTON_BASE} border-[1.5px] border-espresso-brown/25 bg-pure-white/85 backdrop-blur-md hover:border-espresso-brown text-espresso-brown h-10 px-3 sm:px-lg gap-1.5 sm:gap-sm shrink-0 tabular-nums shadow-sm shadow-espresso-brown/5`}
           >
             <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
             <span>
@@ -202,7 +202,7 @@ export default function StorefrontHeader() {
         <nav
           id="mobile-primary-nav"
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-warm-oat-border bg-pure-white px-md py-sm"
+          className="md:hidden border-t border-warm-oat-border/80 bg-pure-white/95 backdrop-blur-xl px-md py-sm"
         >
           <div className="grid grid-cols-2 gap-xs">
             {NAV_LINKS.map((link, idx) => {

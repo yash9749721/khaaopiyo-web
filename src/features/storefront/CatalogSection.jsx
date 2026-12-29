@@ -62,7 +62,7 @@ export default function CatalogSection({
       id="menu"
       className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl"
     >
-      <div className="flex flex-col items-start gap-md mb-lg sm:mb-xl">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg sm:mb-xl">
         <div className="flex flex-col gap-xs">
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-espresso-brown">
             Wholesale Cup Catalog
@@ -77,7 +77,7 @@ export default function CatalogSection({
           ref={tabListRef}
           role="tablist"
           aria-label="Product line filter"
-          className="relative inline-flex flex-wrap items-center gap-xs sm:gap-sm p-1 rounded-full bg-pure-white border border-warm-oat-border max-w-full"
+          className="relative inline-flex flex-wrap items-center gap-xs sm:gap-sm p-1 rounded-full bg-pure-white/75 backdrop-blur-md border border-warm-oat-border shadow-sm shadow-espresso-brown/5 max-w-full"
         >
           {indicator.ready && (
             <span

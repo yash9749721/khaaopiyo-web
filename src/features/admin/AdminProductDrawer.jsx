@@ -141,7 +141,7 @@ export default function AdminProductDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md lg:max-w-none h-full lg:h-auto lg:min-h-[calc(100vh-73px)] bg-pure-white border-l border-warm-oat-border flex flex-col justify-between overflow-y-auto">
+      <div className="w-full max-w-md lg:max-w-none h-full lg:h-auto lg:min-h-[calc(100vh-73px)] bg-pure-white/80 backdrop-blur-2xl border-l border-pure-white ring-1 ring-warm-oat-border shadow-xl flex flex-col justify-between overflow-y-auto">
         <div className="p-lg flex flex-col gap-md">
           <div className="flex items-center justify-between pb-md border-b border-warm-oat-border">
             <h2 className="font-headline text-headline-md text-espresso-brown">
@@ -283,7 +283,7 @@ export default function AdminProductDrawer({
               </div>
 
               <label
-                className={`flex flex-col items-center justify-center gap-xs rounded-lg border border-dashed bg-ivory-cream p-md text-center transition-colors duration-state-change ${
+                className={`flex flex-col items-center justify-center gap-xs rounded-lg border border-dashed bg-ivory-cream/70 p-md text-center transition-colors duration-state-change ${
                   uploading
                     ? 'border-terracotta-orange opacity-80 cursor-wait'
                     : 'border-kraft-border cursor-pointer hover:border-terracotta-orange'
@@ -330,7 +330,7 @@ export default function AdminProductDrawer({
           </form>
         </div>
 
-        <div className="px-lg py-md border-t border-warm-oat-border bg-pure-white flex items-center justify-end gap-sm sticky bottom-0">
+        <div className="px-lg py-md border-t border-warm-oat-border bg-pure-white/80 backdrop-blur-xl flex items-center justify-end gap-sm sticky bottom-0">
           <button
             type="button"
             onClick={onClose}
@@ -343,7 +343,7 @@ export default function AdminProductDrawer({
             type="submit"
             form={formId}
             disabled={saving || uploading}
-            className="inline-flex items-center gap-xs rounded-full bg-terracotta-orange hover:bg-terracotta-hover text-on-primary px-lg py-sm font-body text-label-lg transition-colors duration-state-change disabled:opacity-50"
+            className="inline-flex items-center gap-xs rounded-full bg-terracotta-orange hover:bg-terracotta-hover text-on-primary px-lg py-sm shadow-md shadow-terracotta-orange/20 font-body text-label-lg transition-colors duration-state-change disabled:opacity-50"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
             <span>{saving ? 'Saving…' : isEditing ? 'Save Changes' : 'Add Product'}</span>

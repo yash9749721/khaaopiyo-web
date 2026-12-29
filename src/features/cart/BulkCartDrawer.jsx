@@ -48,10 +48,16 @@ export default function BulkCartDrawer() {
       aria-labelledby="bulk-cart-title"
       onClose={closeDrawer}
       {...pointerHandlers}
-      className="drawer-animated fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-md bg-ivory-cream border-l border-warm-oat-border p-0 text-espresso-brown"
+      className="drawer-animated fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-md isolate bg-pure-white/80 backdrop-blur-2xl border-l border-pure-white ring-1 ring-warm-oat-border shadow-2xl p-0 text-espresso-brown overflow-hidden"
     >
-      <div className="flex flex-col h-full justify-between">
-        <header className="bg-pure-white border-b border-warm-oat-border px-md sm:px-lg py-md flex items-center justify-between gap-md shrink-0">
+      {/* Subtle warm ambient glows behind frosted cart cards */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden -z-10">
+        <div className="absolute top-12 right-8 w-64 h-64 rounded-full bg-terracotta-orange/20 blur-3xl" />
+        <div className="absolute bottom-16 left-4 w-56 h-56 rounded-full bg-kraft-paper/55 blur-3xl" />
+      </div>
+
+      <div className="relative flex flex-col h-full justify-between">
+        <header className="bg-pure-white/75 backdrop-blur-xl border-b border-warm-oat-border px-md sm:px-lg py-md flex items-center justify-between gap-md shrink-0">
           <div className="flex flex-col gap-xs">
             <h1 id="bulk-cart-title" className="font-headline text-headline-md text-espresso-brown">
               Your Bulk Order
@@ -66,7 +72,7 @@ export default function BulkCartDrawer() {
             type="button"
             aria-label="Close bulk cart drawer"
             onClick={() => dialogRef.current?.close()}
-            className="w-9 h-9 rounded-full bg-ivory-cream border border-warm-oat-border hover:border-espresso-brown text-espresso-brown flex items-center justify-center transition-colors duration-state-change"
+            className="w-9 h-9 rounded-full bg-pure-white/90 border border-warm-oat-border hover:border-espresso-brown text-espresso-brown flex items-center justify-center transition-colors duration-state-change"
           >
             <X className="w-[18px] h-[18px]" aria-hidden="true" />
           </button>
@@ -83,12 +89,12 @@ export default function BulkCartDrawer() {
               items.map((item) => (
                 <article
                   key={item.id}
-                  className="bg-pure-white border border-warm-oat-border rounded-lg p-md flex items-center gap-md"
+                  className="bg-pure-white/85 backdrop-blur-md border border-pure-white ring-1 ring-warm-oat-border rounded-xl p-md shadow-sm flex items-center gap-md"
                 >
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-14 h-14 rounded-md object-cover border border-warm-oat-border shrink-0"
+                    className="w-14 h-14 rounded-lg object-cover border border-warm-oat-border shrink-0"
                   />
                   <div className="flex-1 min-w-0 flex flex-col gap-xs">
                     <div className="flex items-start justify-between gap-sm">
@@ -126,7 +132,7 @@ export default function BulkCartDrawer() {
 
           <section
             aria-label="Custom sleeve add-on"
-            className="bg-pure-white border border-warm-oat-border rounded-lg p-md flex flex-col gap-md"
+            className="bg-pure-white/85 backdrop-blur-md border border-pure-white ring-1 ring-warm-oat-border rounded-xl p-md shadow-sm flex flex-col gap-md"
           >
             <div className="flex items-start justify-between gap-md">
               <div className="flex flex-col gap-xs">
@@ -164,7 +170,7 @@ export default function BulkCartDrawer() {
                   value={sleeveText}
                   onChange={(e) => setSleeveText(e.target.value)}
                   placeholder="e.g. Cafe Name or #WeddingHashtag"
-                  className="w-full rounded-md bg-ivory-cream border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown placeholder:text-cocoa-gray focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
+                  className="w-full rounded-md bg-ivory-cream/80 border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown placeholder:text-cocoa-gray focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
                 />
               </div>
             )}
@@ -178,13 +184,13 @@ export default function BulkCartDrawer() {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="e.g., Gurugram, Bhiwani, Delhi"
-                className="w-full rounded-md bg-pure-white border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown placeholder:text-cocoa-gray focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
+                className="w-full rounded-md bg-pure-white/90 border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown placeholder:text-cocoa-gray focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
               />
             </label>
           </section>
         </div>
 
-        <footer className="bg-pure-white border-t border-warm-oat-border px-md sm:px-lg pt-md pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col gap-md shrink-0">
+        <footer className="bg-pure-white/85 backdrop-blur-xl border-t border-warm-oat-border px-md sm:px-lg pt-md pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col gap-md shrink-0">
           <div className="flex flex-col gap-xs">
             <div className="flex items-center justify-between">
               <span className="font-body text-body-md text-cocoa-gray">Cups Subtotal</span>
@@ -204,7 +210,7 @@ export default function BulkCartDrawer() {
 
             <div className="flex items-baseline justify-between">
               <span className="font-body text-title-md text-espresso-brown">
-                Estimated Subtotal
+                Estimated Total
               </span>
               <span className="font-headline text-headline-md text-espresso-brown tabular-nums">
                 {formatInr(totals.grandTotal)}
@@ -221,7 +227,7 @@ export default function BulkCartDrawer() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full`}
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} shadow-lg shadow-terracotta-orange/25 w-full`}
             >
               <WhatsAppIcon className="w-5 h-5" />
               <span>Send Order on WhatsApp</span>

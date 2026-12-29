@@ -14,7 +14,7 @@ export default function WeddingInquiryForm() {
   const [guestCount, setGuestCount] = useState(GUEST_COUNT_OPTIONS[0]);
   const [city, setCity] = useState('Gurugram');
   const [feedback, setFeedback] = useState(
-    'Direct factory dispatch from Bhiwani. Quick quote on WhatsApp.'
+    'Direct dispatch from Bhiwani. Quick quote on WhatsApp.'
   );
 
   const syncedSleeveName = sleeveEnabled ? sleeveText.trim() : '';
@@ -39,10 +39,10 @@ export default function WeddingInquiryForm() {
   };
 
   return (
-    <section id="weddings" className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
-      <Reveal className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl">
-        <div className="max-w-2xl mb-lg sm:mb-xl">
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-espresso-brown mb-xs">
+    <div id="weddings" className="scroll-mt-24 lg:col-span-6 h-full">
+      <Reveal className="h-full bg-pure-white/75 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl p-md sm:p-lg md:p-xl shadow-[0_12px_36px_rgba(43,22,14,0.06)] flex flex-col justify-between gap-lg">
+        <div>
+          <h2 className="font-headline text-headline-md text-espresso-brown mb-xs">
             Quick Wedding &amp; Event Inquiry
           </h2>
           <p className="font-body text-body-md text-cocoa-gray">
@@ -52,7 +52,7 @@ export default function WeddingInquiryForm() {
 
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 md:grid-cols-3 gap-md items-end"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-md"
         >
           <label className="flex flex-col gap-xs">
             <span className="font-body text-label-lg text-espresso-brown">Event Date</span>
@@ -61,7 +61,7 @@ export default function WeddingInquiryForm() {
               required
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full rounded-md bg-pure-white border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
+              className="w-full rounded-md bg-pure-white/90 border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
             />
           </label>
 
@@ -70,7 +70,7 @@ export default function WeddingInquiryForm() {
             <select
               value={guestCount}
               onChange={(e) => setGuestCount(e.target.value)}
-              className="w-full rounded-md bg-pure-white border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
+              className="w-full rounded-md bg-pure-white/90 border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
             >
               {GUEST_COUNT_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -80,12 +80,12 @@ export default function WeddingInquiryForm() {
             </select>
           </label>
 
-          <label className="flex flex-col gap-xs">
+          <label className="flex flex-col gap-xs sm:col-span-2">
             <span className="font-body text-label-lg text-espresso-brown">City</span>
             <select
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full rounded-md bg-pure-white border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
+              className="w-full rounded-md bg-pure-white/90 border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
             >
               {DELIVERY_CORRIDOR.map((loc) => (
                 <option key={loc} value={loc}>
@@ -96,28 +96,38 @@ export default function WeddingInquiryForm() {
             </select>
           </label>
 
-          <div className="md:col-span-3 pt-sm flex flex-col sm:flex-row items-start sm:items-center gap-sm sm:gap-md">
+          <div className="sm:col-span-2 rounded-lg bg-ivory-cream/80 border border-warm-oat-border px-md py-sm">
+            <p className="font-body text-label-sm text-cocoa-gray">
+              {syncedSleeveName ? (
+                <>
+                  Custom sleeve synced:{' '}
+                  <strong className="text-espresso-brown">&ldquo;{syncedSleeveName}&rdquo;</strong>
+                </>
+              ) : (
+                <>
+                  Need custom wedding hashtags on cups?{' '}
+                  <a href="#custom-sleeves" className="underline text-espresso-brown hover:text-terracotta-hover">
+                    Enable sleeve previewer
+                  </a>
+                </>
+              )}
+            </p>
+          </div>
+
+          <div className="sm:col-span-2 pt-xs flex flex-col gap-sm">
             <button
               type="submit"
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto px-xl shrink-0`}
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full shadow-md shadow-terracotta-orange/20`}
             >
               <MessageCircle className="w-[18px] h-[18px]" aria-hidden="true" />
               <span>Get Quote on WhatsApp</span>
             </button>
-            <p className="font-body text-label-sm text-cocoa-gray">
-              {syncedSleeveName
-                ? `Includes custom sleeve "${syncedSleeveName}". `
-                : ''}
-              {feedback}{' '}
-              {!syncedSleeveName && (
-                <a href="#custom-sleeves" className="underline hover:text-espresso-brown">
-                  Add custom sleeve above ↑
-                </a>
-              )}
+            <p className="font-body text-label-sm text-cocoa-gray text-center">
+              {feedback}
             </p>
           </div>
         </form>
       </Reveal>
-    </section>
+    </div>
   );
 }

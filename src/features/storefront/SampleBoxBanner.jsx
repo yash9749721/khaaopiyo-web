@@ -9,7 +9,7 @@ export default function SampleBoxBanner() {
 
   return (
     <section id="sample-box" className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl">
-      <Reveal className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
+      <Reveal className="bg-pure-white/75 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl p-md sm:p-lg md:p-xl shadow-[0_12px_36px_rgba(43,22,14,0.06)] grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
         <div className="lg:col-span-5">
           <OptimizedImage
             src={BRAND.sampleBoxImageUrl}
@@ -19,7 +19,7 @@ export default function SampleBoxBanner() {
             height={540}
             loading="lazy"
             decoding="async"
-            className="w-full aspect-[4/3] object-cover rounded-md"
+            className="w-full aspect-[4/3] object-cover rounded-lg"
           />
         </div>
 
@@ -38,7 +38,7 @@ export default function SampleBoxBanner() {
               href={sampleBoxUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto`}
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} shadow-md shadow-terracotta-orange/20 w-full sm:w-auto`}
             >
               <MessageCircle className="w-[18px] h-[18px]" aria-hidden="true" />
               <span>Request Sample on WhatsApp</span>

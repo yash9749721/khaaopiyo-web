@@ -8,6 +8,7 @@ export const BRAND = Object.freeze({
   logoMarkUrl: '/images/logo-mark.png',
   fullLogoUrl: '/images/khaaopiyo-logo.jpg',
   heroImageUrl: '/images/hero-chai-cup.jpg',
+  heroBannerUrl: '/images/hero-banner-cups.jpg',
   sampleBoxImageUrl: '/images/sample-tasting-box.jpg',
   fallbackProductImageUrl: '/images/cup-shahi-kesar.jpg',
   cupPlainUrl: '/images/cup-plain.jpg',

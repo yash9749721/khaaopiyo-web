@@ -15,10 +15,10 @@ export default function SleevePreviewer() {
   // Scale text smoothly so short and long names stay centered inside the kraft sleeve
   const printSizeClass =
     displayText.length > 22
-      ? 'text-[14px] sm:text-[16px]'
+      ? 'text-[13px] sm:text-[15px]'
       : displayText.length > 14
-      ? 'text-[16px] sm:text-[19px]'
-      : 'text-[19px] sm:text-[22px]';
+      ? 'text-[15px] sm:text-[17px]'
+      : 'text-[17px] sm:text-[20px]';
 
   const handleCupMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -33,23 +33,20 @@ export default function SleevePreviewer() {
   const resetTilt = () => setTilt({ rotateX: 0, rotateY: 0 });
 
   return (
-    <section
-      id="custom-sleeves"
-      className="scroll-mt-20 max-w-[1440px] w-full mx-auto px-md sm:px-lg pb-2xl sm:pb-3xl"
-    >
-      <Reveal className="bg-pure-white border border-warm-oat-border rounded-lg p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
-        <div className="lg:col-span-6 flex flex-col gap-md">
+    <div id="custom-sleeves" className="scroll-mt-24 lg:col-span-6 h-full">
+      <Reveal className="h-full bg-pure-white/75 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl p-md sm:p-lg md:p-xl shadow-[0_12px_36px_rgba(43,22,14,0.06)] flex flex-col justify-between gap-lg">
+        <div className="flex flex-col gap-md">
           <div className="flex flex-col gap-xs">
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-espresso-brown">
+            <h2 className="font-headline text-headline-md text-espresso-brown">
               Custom Kraft Paper Sleeves
             </h2>
-            <p className="font-body text-body-md text-cocoa-gray max-w-prose">
+            <p className="font-body text-body-md text-cocoa-gray">
               Put your cafe logo, brand tagline, or wedding hashtag on every cup served.
             </p>
           </div>
 
           {/* Step 1: Enable toggle */}
-          <div className="flex items-start gap-md p-md rounded-md bg-ivory-cream border border-warm-oat-border">
+          <div className="flex items-start gap-md p-md rounded-lg bg-ivory-cream/80 border border-warm-oat-border">
             <div className="pt-0.5 shrink-0">
               <ToggleSwitch
                 id={toggleId}
@@ -63,7 +60,7 @@ export default function SleevePreviewer() {
                 Add Custom Printed Sleeve
               </span>
               <span className="font-body text-label-sm text-cocoa-gray">
-                +₹{sleevePrice}/cup • Food-safe soy ink print • Synced with Bulk Cart &amp; Wedding Inquiry
+                +₹{sleevePrice}/cup • Food-safe soy ink • Synced with Cart &amp; Inquiry
               </span>
             </label>
           </div>
@@ -80,7 +77,7 @@ export default function SleevePreviewer() {
                 value={sleeveText}
                 onChange={(e) => setSleeveText(e.target.value)}
                 placeholder="e.g. Chai Craft Rohtak or #AaravKiRiya"
-                className="w-full rounded-md bg-pure-white border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown placeholder:text-cocoa-gray focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
+                className="w-full rounded-md bg-pure-white/90 border border-warm-oat-border px-md py-sm text-body-md text-espresso-brown placeholder:text-cocoa-gray focus:border-terracotta-orange focus:ring-1 focus:ring-terracotta-orange"
               />
             </label>
           )}
@@ -90,11 +87,11 @@ export default function SleevePreviewer() {
         <div
           onPointerMove={handleCupMove}
           onPointerLeave={resetTilt}
-          className="lg:col-span-6 flex flex-col items-center justify-center bg-[#F4F0E9] border border-warm-oat-border rounded-lg p-md sm:p-lg gap-sm overflow-hidden"
+          className="flex flex-col items-center justify-center bg-[#F4F0E9]/85 border border-warm-oat-border rounded-lg p-md gap-sm overflow-hidden"
           style={{ perspective: '900px' }}
         >
           <div
-            className="relative w-full max-w-[360px] aspect-square transition-transform duration-200 ease-out select-none"
+            className="relative w-full max-w-[320px] aspect-square transition-transform duration-200 ease-out select-none"
             style={{
               transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
               transformStyle: 'preserve-3d',
@@ -132,7 +129,7 @@ export default function SleevePreviewer() {
                 >
                   {displayText}
                 </span>
-                <span className="inline-flex items-baseline gap-1 font-body text-[8.5px] sm:text-[9.5px] font-semibold tracking-wide text-espresso-brown/80 mt-1.5 whitespace-nowrap mix-blend-multiply">
+                <span className="inline-flex items-baseline gap-0.5 font-body text-[7px] sm:text-[7.5px] font-semibold tracking-wide text-espresso-brown/80 mt-1 whitespace-nowrap mix-blend-multiply">
                   <span className="inline-flex items-start leading-none">
                     <span>KHAAOPIYO</span>
                     <InfinityMark size="xs" monochrome className="ml-[1px] -mt-[1px] opacity-85" />
@@ -150,6 +147,6 @@ export default function SleevePreviewer() {
           </p>
         </div>
       </Reveal>
-    </section>
+    </div>
   );
 }

@@ -53,7 +53,7 @@ export function buildCartOrderMessage({
 }) {
   const totals = calculateCartTotals(items, sleeveEnabled);
   const lines = [
-    'Hi KHAAOPIYO! I would like to place a B2B bulk order:',
+    'Hi KHAAOPIYO ∞! I would like to place a B2B bulk order:',
     '',
     ...items.map(
       (item, idx) =>
@@ -94,7 +94,7 @@ export function buildCartOrderMessage({
 }
 
 export function buildSampleBoxMessage() {
-  return 'Hi KHAAOPIYO, I would like to request a Mixed Tasting Sample Box to test your Desi Volume & Premium Cafe edible biscuit cups with our brew.';
+  return 'Hi KHAAOPIYO ∞, I would like to request a Mixed Tasting Sample Box to test your Desi Volume & Premium Cafe edible biscuit cups with our brew.';
 }
 
 export function buildWeddingInquiryMessage({
@@ -104,7 +104,7 @@ export function buildWeddingInquiryMessage({
   sleeveName,
 }) {
   return [
-    'Hi KHAAOPIYO, I would like a quote for a Wedding / Event bulk order:',
+    'Hi KHAAOPIYO ∞, I would like a quote for a Wedding / Event bulk order:',
     `• Event Date: ${eventDate || 'Upcoming'}`,
     `• Guest Count: ${guestCount || 'Not specified'}`,
     `• City: ${city || 'Not specified'}`,
@@ -115,5 +115,5 @@ export function buildWeddingInquiryMessage({
 }
 
 export function buildGeneralInquiryMessage() {
-  return 'Hi KHAAOPIYO, I have a B2B bulk edible biscuit cup inquiry.';
+  return 'Hi KHAAOPIYO ∞, I have a B2B bulk edible biscuit cup inquiry.';
 }

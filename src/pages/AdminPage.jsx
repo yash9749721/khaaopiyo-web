@@ -55,7 +55,7 @@ export default function AdminPage() {
   // Prevent search engines from indexing the private admin dashboard
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = 'KHAAOPIYO Admin Dashboard';
+    document.title = 'KHAAOPIYO ∞ Admin Dashboard';
     const robotsMeta = document.querySelector('meta[name="robots"]');
     const prevRobots = robotsMeta?.getAttribute('content');
     robotsMeta?.setAttribute('content', 'noindex, nofollow');

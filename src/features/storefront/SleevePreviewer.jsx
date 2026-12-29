@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { BRAND, PRICING } from '../../constants/catalog';
 import { useCart } from '../../store';
-import { OptimizedImage, ToggleSwitch } from '../../components/ui';
+import { InfinityMark, OptimizedImage, ToggleSwitch } from '../../components/ui';
 import { Reveal, SteamWisps } from '../../components/motion';
 
 export default function SleevePreviewer() {
@@ -133,8 +133,12 @@ export default function SleevePreviewer() {
                 >
                   {displayText}
                 </span>
-                <span className="font-body text-[8.5px] sm:text-[9.5px] font-semibold tracking-wide text-espresso-brown/80 mt-1.5 whitespace-nowrap mix-blend-multiply">
-                  KHAAOPIYO · Edible cup
+                <span className="inline-flex items-baseline gap-1 font-body text-[8.5px] sm:text-[9.5px] font-semibold tracking-wide text-espresso-brown/80 mt-1.5 whitespace-nowrap mix-blend-multiply">
+                  <span className="inline-flex items-start leading-none">
+                    <span>KHAAOPIYO</span>
+                    <InfinityMark size="xs" monochrome className="ml-[1px] -mt-[1px] opacity-85" />
+                  </span>
+                  <span>· Edible cup</span>
                 </span>
               </div>
             )}

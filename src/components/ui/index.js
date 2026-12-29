@@ -4,6 +4,7 @@ export { BUTTON_BASE, BUTTON_VARIANTS } from './buttonStyles';
 export { default as ConfirmDialog } from './ConfirmDialog';
 export { default as EmptyState } from './EmptyState';
 export { default as ErrorBoundary } from './ErrorBoundary';
+export { default as InfinityMark } from './InfinityMark';
 export { default as LoadingSpinner } from './LoadingSpinner';
 export { default as OptimizedImage } from './OptimizedImage';
 export { default as QuantityStepper } from './QuantityStepper';

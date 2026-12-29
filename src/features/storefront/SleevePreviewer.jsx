@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BRAND, PRICING } from '../../constants/catalog';
 import { useCart } from '../../store';
 import { InfinityMark, OptimizedImage, ToggleSwitch } from '../../components/ui';
-import { Reveal, SteamWisps } from '../../components/motion';
+import { Reveal } from '../../components/motion';
 
 export default function SleevePreviewer() {
   const { sleeveEnabled, sleeveText, setSleeveEnabled, setSleeveText } = useCart();
@@ -113,7 +113,6 @@ export default function SleevePreviewer() {
               decoding="async"
               className="w-full h-full object-cover rounded-lg pointer-events-none"
             />
-            <SteamWisps tone="light-bg" className="left-1/2 -translate-x-1/2 top-[4%]" />
 
             {/* Soy-ink style customizable text mapped directly onto the blank kraft band */}
             {sleeveEnabled && (

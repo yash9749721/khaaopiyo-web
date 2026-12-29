@@ -19,6 +19,7 @@ import { useAuth } from '../store/AuthContext';
 import { useProductsSubscription } from '../hooks';
 import { useSortableSensors } from '../hooks/useSortableSensors';
 import {
+  AdminRowSkeleton,
   AlertBanner,
   ConfirmDialog,
   EmptyState,
@@ -205,7 +206,7 @@ export default function AdminPage() {
           <AlertBanner variant="error" message={productsError} />
 
           {loadingProducts ? (
-            <LoadingSpinner label="Loading Firestore catalog…" />
+            <AdminRowSkeleton count={5} />
           ) : products.length === 0 ? (
             <EmptyState
               icon={Sparkles}

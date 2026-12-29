@@ -99,8 +99,7 @@ export default function WeddingInquiryForm() {
           <div className="md:col-span-3 pt-sm flex flex-col sm:flex-row items-start sm:items-center gap-sm sm:gap-md">
             <button
               type="submit"
-              data-magnetic
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto px-xl shrink-0 transition-transform duration-150`}
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto px-xl shrink-0`}
             >
               <MessageCircle className="w-[18px] h-[18px]" aria-hidden="true" />
               <span>Get Quote on WhatsApp</span>

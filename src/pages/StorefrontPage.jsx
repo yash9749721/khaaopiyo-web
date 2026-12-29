@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { isFirebaseConfigured } from '../config/env';
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from '../api';
 import { useProductsSubscription } from '../hooks';
 import { AlertBanner, WhatsAppIcon } from '../components/ui';
-import { CustomCursor } from '../components/motion';
 import StorefrontHeader from '../features/storefront/StorefrontHeader';
 import HeroSection from '../features/storefront/HeroSection';
 import ProcessStrip from '../features/storefront/ProcessStrip';
@@ -17,10 +17,21 @@ import StorefrontFooter from '../features/storefront/StorefrontFooter';
 import BulkCartDrawer from '../features/cart/BulkCartDrawer';
 
 export default function StorefrontPage() {
+  const { hash } = useLocation();
   const { products, loading, error } = useProductsSubscription({
     includeHidden: false,
     allowPreviewFallback: true,
   });
+
+  useEffect(() => {
+    document.title = 'KHAAOPIYO ∞ — Edible Biscuit Cups Wholesale in Haryana & Delhi NCR';
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [hash]);
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [quickViewProduct, setQuickViewProduct] = useState(null);
@@ -71,8 +82,6 @@ export default function StorefrontPage() {
       />
 
       <BulkCartDrawer />
-
-      <CustomCursor />
 
       {floatingWhatsAppUrl !== '#' && (
         <a

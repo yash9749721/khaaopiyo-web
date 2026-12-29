@@ -1,7 +1,6 @@
 import { Truck } from 'lucide-react';
 import { BRAND } from '../../constants/catalog';
 import { BUTTON_BASE, BUTTON_VARIANTS, OptimizedImage } from '../../components/ui';
-import { SteamWisps } from '../../components/motion';
 
 export default function HeroSection() {
   return (
@@ -36,15 +35,13 @@ export default function HeroSection() {
           >
             <a
               href="#sample-box"
-              data-magnetic
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto transition-transform duration-150`}
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto`}
             >
               Order Sample Box
             </a>
             <a
               href="#menu"
-              data-magnetic
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.secondaryLg} w-full sm:w-auto transition-transform duration-150`}
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.secondaryLg} w-full sm:w-auto`}
             >
               Explore Flavors
             </a>
@@ -63,10 +60,6 @@ export default function HeroSection() {
               decoding="async"
               fetchPriority="high"
               className="hero-parallax-media w-full aspect-[4/3] object-cover rounded-md"
-            />
-            <SteamWisps
-              tone="dark-bg"
-              className="left-[49%] -translate-x-1/2 top-[6%] sm:top-[8%]"
             />
           </div>
         </div>

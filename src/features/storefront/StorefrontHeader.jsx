@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { BRAND } from '../../constants/catalog';
 import { useCart } from '../../store';
@@ -10,9 +11,12 @@ const NAV_LINKS = [
   { id: 'sample-box', href: '#sample-box', label: 'Sample Box' },
   { id: 'weddings', href: '#weddings', label: 'Weddings' },
   { id: 'faq', href: '#faq', label: 'FAQ' },
+  { id: 'about', to: '/about', label: 'About Us' },
 ];
 
 export default function StorefrontHeader() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
   const { totals, openDrawer } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,10 +31,16 @@ export default function StorefrontHeader() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scroll-active navbar highlight tracking visible section
+  // Scroll-active navbar highlight tracking visible section on home page
   useEffect(() => {
+    if (!isHome) {
+      setActiveSection(pathname === '/about' ? 'about' : '');
+      return undefined;
+    }
     if (typeof IntersectionObserver === 'undefined') return undefined;
-    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean);
+    const sections = NAV_LINKS.filter((l) => l.href)
+      .map((l) => document.getElementById(l.id))
+      .filter(Boolean);
     if (!sections.length) return undefined;
 
     const observer = new IntersectionObserver(
@@ -47,7 +57,7 @@ export default function StorefrontHeader() {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome, pathname]);
 
   // Pop cart counter badge when items are added
   useEffect(() => {
@@ -80,40 +90,71 @@ export default function StorefrontHeader() {
             : 'min-h-[64px] sm:min-h-[72px] py-sm'
         }`}
       >
-        <a href="#" className="inline-flex items-center shrink-0 min-w-0 group">
-          <BrandLogo
-            size="sm"
-            label={BRAND.name}
-            subtitle={BRAND.tagline}
-            subtitleClassName="hidden sm:block"
-            className="transition-transform duration-state-change group-hover:scale-[1.01]"
-          />
-        </a>
+        {isHome ? (
+          <a href="#" className="inline-flex items-center shrink-0 min-w-0 group">
+            <BrandLogo
+              size="sm"
+              label={BRAND.name}
+              subtitle={BRAND.tagline}
+              subtitleClassName="hidden sm:block"
+              className="transition-transform duration-state-change group-hover:scale-[1.01]"
+            />
+          </a>
+        ) : (
+          <Link to="/" className="inline-flex items-center shrink-0 min-w-0 group">
+            <BrandLogo
+              size="sm"
+              label={BRAND.name}
+              subtitle={BRAND.tagline}
+              subtitleClassName="hidden sm:block"
+              className="transition-transform duration-state-change group-hover:scale-[1.01]"
+            />
+          </Link>
+        )}
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-xl"
+          className="hidden md:flex items-center gap-lg lg:gap-xl"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
+            const classes = `relative inline-flex items-center h-10 font-body text-label-lg whitespace-nowrap transition-colors duration-state-change ${
+              isActive
+                ? 'text-espresso-brown'
+                : 'text-cocoa-gray hover:text-espresso-brown'
+            }`;
+            const indicator = (
+              <span
+                aria-hidden="true"
+                className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-terracotta-orange transition-all duration-200 ${
+                  isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+                }`}
+              />
+            );
+
+            if (link.to) {
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={classes}
+                >
+                  {link.label}
+                  {indicator}
+                </Link>
+              );
+            }
+
             return (
               <a
                 key={link.href}
-                href={link.href}
+                href={isHome ? link.href : `/${link.href}`}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative inline-flex items-center h-10 font-body text-label-lg transition-colors duration-state-change ${
-                  isActive
-                    ? 'text-espresso-brown'
-                    : 'text-cocoa-gray hover:text-espresso-brown'
-                }`}
+                className={classes}
               >
                 {link.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-terracotta-orange transition-all duration-200 ${
-                    isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
-                  }`}
-                />
+                {indicator}
               </a>
             );
           })}
@@ -123,9 +164,8 @@ export default function StorefrontHeader() {
           <button
             type="button"
             onClick={openDrawer}
-            data-magnetic
             aria-label={`Open bulk cart, ${totals.totalBoxes} boxes`}
-            className={`${BUTTON_BASE} border-[1.5px] border-espresso-brown/30 bg-pure-white hover:border-espresso-brown text-espresso-brown h-10 px-3 sm:px-lg gap-1.5 sm:gap-sm shrink-0 tabular-nums transition-transform duration-150`}
+            className={`${BUTTON_BASE} border-[1.5px] border-espresso-brown/30 bg-pure-white hover:border-espresso-brown text-espresso-brown h-10 px-3 sm:px-lg gap-1.5 sm:gap-sm shrink-0 tabular-nums`}
           >
             <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
             <span>
@@ -165,20 +205,40 @@ export default function StorefrontHeader() {
           className="md:hidden border-t border-warm-oat-border bg-pure-white px-md py-sm"
         >
           <div className="grid grid-cols-2 gap-xs">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-center rounded-md py-sm px-md font-body text-label-lg transition-colors duration-state-change ${
-                  activeSection === link.id
-                    ? 'bg-terracotta-tint text-terracotta-hover'
-                    : 'text-espresso-brown hover:bg-ivory-cream'
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link, idx) => {
+              const isOddLast = NAV_LINKS.length % 2 === 1 && idx === NAV_LINKS.length - 1;
+              const mobileClasses = `flex items-center justify-center rounded-md py-sm px-md font-body text-label-lg transition-colors duration-state-change ${
+                isOddLast ? 'col-span-2 ' : ''
+              }${
+                activeSection === link.id
+                  ? 'bg-terracotta-tint text-terracotta-hover'
+                  : 'text-espresso-brown hover:bg-ivory-cream'
+              }`;
+
+              if (link.to) {
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={mobileClasses}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              }
+
+              return (
+                <a
+                  key={link.href}
+                  href={isHome ? link.href : `/${link.href}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={mobileClasses}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
         </nav>
       )}

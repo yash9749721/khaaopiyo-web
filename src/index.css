@@ -146,41 +146,22 @@
   z-index: 2;
 }
 
-/* Rising chai steam wisps (visible on both mobile & desktop) */
-@keyframes steam-rise {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0) scaleX(0.95);
-  }
-  20% {
-    opacity: 0.78;
-  }
-  65% {
-    opacity: 0.45;
-    transform: translate3d(5px, -24px, 0) scaleX(1.12);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(-4px, -54px, 0) scaleX(1.25);
-  }
+/* Warm skeleton shimmer matching ivory & oat palette */
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
-.steam-wisp {
-  display: block;
-  animation: steam-rise 3.4s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.steam-wisp-1 {
-  animation-delay: 0s;
-}
-
-.steam-wisp-2 {
-  animation-delay: 1.15s;
-}
-
-.steam-wisp-3 {
-  animation-delay: 2.25s;
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #F3ECE3 0%,
+    #FBF6EF 45%,
+    #EFE5DA 55%,
+    #F3ECE3 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.45s ease-in-out infinite;
 }
 
 /* Hero staggered load entrance */

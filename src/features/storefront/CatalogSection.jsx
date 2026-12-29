@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PRODUCT_LINES } from '../../constants/catalog';
-import { AlertBanner, EmptyState } from '../../components/ui';
+import { AlertBanner, CatalogSkeleton, EmptyState } from '../../components/ui';
 import { Reveal } from '../../components/motion';
 import ProductCard from './ProductCard';
 
@@ -121,21 +121,7 @@ export default function CatalogSection({
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
-          {[1, 2, 3].map((n) => (
-            <div
-              key={n}
-              className="bg-pure-white border border-warm-oat-border rounded-lg overflow-hidden animate-pulse"
-            >
-              <div className="aspect-[4/3] bg-warm-oat-border/50" />
-              <div className="p-lg flex flex-col gap-sm">
-                <div className="h-6 w-2/3 bg-warm-oat-border/70 rounded" />
-                <div className="h-4 w-1/2 bg-warm-oat-border/60 rounded" />
-                <div className="h-4 w-1/3 bg-warm-oat-border/50 rounded" />
-              </div>
-            </div>
-          ))}
-        </div>
+        <CatalogSkeleton count={6} />
       ) : error ? (
         <AlertBanner variant="error" message={error} className="p-md" />
       ) : products.length === 0 ? (

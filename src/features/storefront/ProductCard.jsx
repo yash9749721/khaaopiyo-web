@@ -47,7 +47,6 @@ export default function ProductCard({ product, onOpenQuickView }) {
       <div>
         <button
           type="button"
-          data-cursor="view"
           onClick={() => onOpenQuickView(product)}
           aria-label={`View details for ${product.name}`}
           className="relative block w-full bg-ivory-cream text-left group overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-orange"
@@ -139,9 +138,8 @@ export default function ProductCard({ product, onOpenQuickView }) {
 
         <button
           type="button"
-          data-magnetic
           onClick={handleAdd}
-          className={`${BUTTON_BASE} flex-1 transition-transform duration-150 ${
+          className={`${BUTTON_BASE} flex-1 ${
             justAdded
               ? 'bg-whatsapp-green text-on-primary px-lg py-sm'
               : BUTTON_VARIANTS.primary

@@ -38,8 +38,7 @@ export default function SampleBoxBanner() {
               href={sampleBoxUrl}
               target="_blank"
               rel="noopener noreferrer"
-              data-magnetic
-              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto transition-transform duration-150`}
+              className={`${BUTTON_BASE} ${BUTTON_VARIANTS.primaryLg} w-full sm:w-auto`}
             >
               <MessageCircle className="w-[18px] h-[18px]" aria-hidden="true" />
               <span>Request Sample on WhatsApp</span>

@@ -48,7 +48,7 @@ export default function HeroSection() {
         <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-ivory-cream via-ivory-cream/20 to-transparent" />
       </div>
 
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-md sm:px-lg pt-xl pb-24 sm:pt-2xl sm:pb-28 lg:pt-3xl lg:pb-32">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-md sm:px-lg pt-xl pb-16 sm:pt-2xl sm:pb-20 lg:pt-3xl lg:pb-24">
         <div className="max-w-[78%] sm:max-w-[54%] md:max-w-[50%] lg:max-w-lg flex flex-col items-start gap-md sm:gap-lg">
           <span
             className="hero-enter inline-flex items-center gap-xs rounded-full bg-pure-white/15 backdrop-blur-md border border-pure-white/25 px-md py-xs"

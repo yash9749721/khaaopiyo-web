@@ -20,29 +20,26 @@ const STEPS = [
 
 export default function ProcessStrip() {
   return (
-    <section className="max-w-[1440px] w-full mx-auto px-md sm:px-lg -mt-8 sm:-mt-10 relative z-10 pb-xl sm:pb-2xl">
-      <div className="bg-pure-white/75 backdrop-blur-xl border border-pure-white ring-1 ring-warm-oat-border rounded-xl p-md sm:p-lg md:p-xl shadow-[0_12px_36px_rgba(43,22,14,0.06)]">
-        <div className="flex flex-col items-start gap-xs pb-md sm:pb-lg border-b border-warm-oat-border">
+    <section className="max-w-[1440px] w-full mx-auto px-md sm:px-lg pt-lg sm:pt-xl pb-xl sm:pb-2xl">
+      <div className="border-b border-warm-oat-border pb-xl sm:pb-2xl">
+        <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-xs mb-lg sm:mb-xl">
           <h2 className="font-headline text-headline-md text-espresso-brown">
             Sip. Bite. Repeat.
           </h2>
-          <p className="font-body text-body-md text-cocoa-gray max-w-prose">
-            Baked with a dense whole-grain biscuit wall—zero plastic lining needed.
+          <p className="font-body text-body-md text-cocoa-gray">
+            Dense whole-grain biscuit walls—zero plastic lining needed.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-md sm:gap-lg pt-md sm:pt-lg">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-lg md:gap-xl">
           {STEPS.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="flex items-center gap-md bg-ivory-cream/75 border border-warm-oat-border rounded-lg p-md"
-            >
-              <div className="w-11 h-11 rounded-full bg-terracotta-tint text-terracotta-hover flex items-center justify-center shrink-0">
+            <div key={title} className="flex items-start gap-md">
+              <div className="w-10 h-10 rounded-full bg-terracotta-tint text-terracotta-hover flex items-center justify-center shrink-0 mt-0.5">
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
                 <p className="font-body text-title-md text-espresso-brown">{title}</p>
-                <p className="font-body text-body-md text-cocoa-gray">{description}</p>
+                <p className="font-body text-body-md text-cocoa-gray mt-0.5">{description}</p>
               </div>
             </div>
           ))}

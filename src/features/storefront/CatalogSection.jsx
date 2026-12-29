@@ -25,9 +25,9 @@ export default function CatalogSection({
       const listRect = listEl.getBoundingClientRect();
       const tabRect = activeEl.getBoundingClientRect();
       setIndicator({
-        left: tabRect.left - listRect.left,
+        left: tabRect.left - listRect.left + listEl.scrollLeft,
         width: tabRect.width,
-        top: tabRect.top - listRect.top,
+        top: tabRect.top - listRect.top + listEl.scrollTop,
         height: tabRect.height,
         ready: true,
       });
@@ -77,7 +77,7 @@ export default function CatalogSection({
           ref={tabListRef}
           role="tablist"
           aria-label="Product line filter"
-          className="relative inline-flex flex-wrap items-center gap-xs sm:gap-sm p-1 rounded-full bg-pure-white/75 backdrop-blur-md border border-warm-oat-border shadow-sm shadow-espresso-brown/5 max-w-full"
+          className="relative inline-flex flex-nowrap items-center gap-xs sm:gap-sm p-1 rounded-full bg-pure-white/75 backdrop-blur-md border border-warm-oat-border shadow-sm shadow-espresso-brown/5 max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {indicator.ready && (
             <span
@@ -105,7 +105,7 @@ export default function CatalogSection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectCategory(cat.id)}
-                className={`relative z-10 inline-flex items-center justify-center rounded-full h-9 px-md sm:px-lg font-body text-label-lg leading-none transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-orange ${
+                className={`relative z-10 inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-full h-9 px-3 sm:px-lg font-body text-[12.5px] sm:text-label-lg font-semibold leading-none transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-orange ${
                   active
                     ? indicator.ready
                       ? 'text-on-primary'
